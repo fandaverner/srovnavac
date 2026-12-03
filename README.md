@@ -82,6 +82,24 @@ Sledování jde upravit i ručně v `config/watches.json`:
 * Ceny bere ze strukturovaných dat (schema.org JSON-LD), která obchody publikují právě
   pro vyhledávače a srovnávače. Pro Alzu a Datart jsou navíc záložní parsery výpisů.
 
+## Obchody, které fungují i ze serverů GitHubu
+
+Ověřeno 3. 12. 2026 přímo na GitHub Actions:
+
+| Obchod | Ze serverů GitHubu | Poznámka |
+| --- | --- | --- |
+| Mobil Pohotovost (mp.cz) | ✅ | ceny doplňuje JavaScript, vykresluje se v prohlížeči; `?quality=novy` = jen nové kusy |
+| iStyle (istyle.cz) | ✅ | jen Apple, cena „od“ za základní variantu |
+| Datart, Alza | ❌ blokují | fungují ze sběru na vlastním počítači |
+| Heureka, Allegro/CZC, Smarty, Planeo, TS Bohemia, Electroworld, Mall | ❌ blokují | |
+| Kasa, Euronics | ⚠️ | odpoví, ale ceny se v prohlížeči nenačtou |
+
+Když běžné stažení stránky projde, ale nejsou v ní ceny, sběrač ji automaticky
+vykreslí v prohlížeči (Playwright) a ceny najde podle karet produktů: blok
+s odkazem, obrázkem a cenou v Kč, přeškrtnuté ceny, splátky a „ušetříte“ ignoruje.
+Vykresluje se jen první stránka kategorie, proto se vyplatí sledovat i podkategorie
+(např. jednotlivé značky).
+
 ## Sběr z vlastního počítače
 
 Datart, Alza, Heureka, Allegro a další velké obchody **blokují servery GitHubu**

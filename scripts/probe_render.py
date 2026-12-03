@@ -1,23 +1,14 @@
-import logging, sys
+import json, logging, shutil, sys, tempfile
+from pathlib import Path
 sys.path.insert(0, ".")
-from collector.fetch import Fetcher, BlockedByRobots
-from collector.extract import extract_listing
-from collector.render import Renderer
+from collector.run import run
 logging.basicConfig(level=logging.INFO)
-UA = "Mozilla/5.0 (compatible; SrovnavacCen/1.0; +https://github.com/fandaverner/srovnavac)"
-f = Fetcher(UA, delay_seconds=2); r = Renderer(UA)
-for url in ["https://www.mp.cz/telefony", "https://www.kasa.cz/mobilni-telefony/", "https://www.euronics.cz/mobilni-telefony", "https://istyle.cz/collections/iphone"]:
-    print("=" * 20, url)
-    try:
-        html = f.get(url)
-        static = extract_listing(html, url)
-        print("STATIC", len(static))
-        offers = static or r.listing(url)
-        print("COUNT", len(offers))
-        for o in offers[:8]:
-            print("  ", o.price, "|", o.name[:70], "|", o.url, "|", (o.image or "")[:80])
-    except BlockedByRobots:
-        print("ROBOTS DISALLOW")
-    except Exception as e:
-        print("ERR", type(e).__name__, str(e)[:200])
-r.close()
+tmp = Path(tempfile.mkdtemp())
+shutil.copytree("config", tmp / "config")
+alerts = run(tmp)
+idx = json.loads((tmp / "data/index.json").read_text())
+for s in idx["status"]:
+    print("STATUS", s["watch"], s["ok"], s.get("count"), s.get("error", "")[:120])
+for p in sorted(idx["products"], key=lambda p: p["price"])[:15]:
+    print("  ", p["price"], "|", p["shop"], "|", p["name"][:70])
+print("PRODUCTS", len(idx["products"]))

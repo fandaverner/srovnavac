@@ -168,7 +168,7 @@ class Renderer:
                 )
             except Exception:
                 log.info("%s: na stránce se neobjevila cena v Kč", url)
-            for _ in range(4):  # načíst líně načítané karty a obrázky
+            for _ in range(8):  # načíst líně načítané karty a obrázky
                 page.mouse.wheel(0, 2500)
                 page.wait_for_timeout(700)
             page.wait_for_timeout(800)
