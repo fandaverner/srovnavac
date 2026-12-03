@@ -245,6 +245,91 @@ function setupForm() {
   sync();
 }
 
+
+/* ------------------------------------------------------------ druh zboží a značka */
+
+/* Druh se pozná z názvu produktu (silné signály) a jinak ze sledování, ze kterého
+ * produkt pochází. Pravidla běží na normalizovaném textu (malá písmena, bez diakritiky). */
+const KINDS = [
+  ["Příslušenství", /\b(kabel|nabijec\w*|kryt|pouzdr\w*|obal|mys|mouse|klavesnic\w*|keyboard|adapter|ochranne sklo|tvrzene sklo|powerbank\w*|drzak)\b/, null],
+  ["Kávovary", /\b(kavovar\w*|espress\w*)\b/, /kavovar|espress/],
+  ["Sluchátka a audio", /\b(sluchat\w*|airpods|buds|headset|reproduktor\w*|soundbar)\b/, /sluchat|airpods|audio/],
+  ["Chytré hodinky", /\b(watch\w*|hodinky|band)\b/, /hodinky|watch/],
+  ["Tablety", /\b(ipad|tab|galaxytab|pad|tablet\w*|ctecka|ctecky)\b/, /tablet|ipad/],
+  ["Notebooky a PC", /\b(macbook|notebook\w*|laptop|thinkpad|ideapad|vivobook|zenbook|omen|chromebook|imac)\b/, /notebook|macbook|pc\b/],
+  ["Monitory", /\b(monitor\w*|ultragear|thinkvision)\b/, /monitor/],
+  ["Televize", /\b(televiz\w*|tv)\b/, /televiz|\btv\b/],
+  ["Foto", /\b(fotoapar\w*|objektiv\w*|bezzrcad\w*)\b/, /foto/],
+  ["Konzole a hry", /\b(playstation|xbox|nintendo|ps5|konzol\w*|ovladac|controller|gamepad)\b/, /konzol|gaming|switch|herni/],
+  ["Telefony", /\b(iphone|smartphone|mobilni telefon|redmi note|galaxy [sazm]\d+\w*|pixel \d+\w*|5g)\b/, /telefon|mobil|iphone|samsung|xiaomi/],
+];
+const OTHER = "Ostatní";
+const ACCESSORY = KINDS[0][0];
+
+const BRANDS = {
+  apple: "Apple", iphone: "Apple", ipad: "Apple", macbook: "Apple", airpods: "Apple", imac: "Apple",
+  samsung: "Samsung", galaxy: "Samsung", xiaomi: "Xiaomi", redmi: "Xiaomi", poco: "Xiaomi",
+  google: "Google", pixel: "Google", motorola: "Motorola", moto: "Motorola", honor: "Honor", huawei: "Huawei",
+  oneplus: "OnePlus", nothing: "Nothing", realme: "Realme", oppo: "Oppo", vivo: "Vivo", nokia: "Nokia",
+  tcl: "TCL", zte: "ZTE", doogee: "Doogee", blackview: "Blackview", ulefone: "Ulefone", cat: "CAT",
+  sony: "Sony", playstation: "Sony", microsoft: "Microsoft", xbox: "Microsoft", nintendo: "Nintendo",
+  lenovo: "Lenovo", thinkpad: "Lenovo", thinkvision: "Lenovo", ideapad: "Lenovo", legion: "Lenovo", thinktab: "Lenovo",
+  hp: "HP", omen: "HP", hyperx: "HP", dell: "Dell", alienware: "Dell", asus: "Asus", rog: "Asus", zenbook: "Asus", vivobook: "Asus",
+  acer: "Acer", predator: "Acer", msi: "MSI", gigabyte: "Gigabyte", lg: "LG", ultragear: "LG", philips: "Philips",
+  aoc: "AOC", iiyama: "iiyama", benq: "BenQ", hisense: "Hisense", panasonic: "Panasonic",
+  nikon: "Nikon", canon: "Canon", fujifilm: "Fujifilm", olympus: "Olympus", gopro: "GoPro", dji: "DJI",
+  jbl: "JBL", bose: "Bose", sennheiser: "Sennheiser", marshall: "Marshall", beats: "Beats", logitech: "Logitech",
+  razer: "Razer", redragon: "Redragon", steelseries: "SteelSeries", garmin: "Garmin", amazfit: "Amazfit", suunto: "Suunto",
+  delonghi: "De'Longhi", krups: "Krups", nivona: "Nivona", jura: "Jura", siemens: "Siemens", saeco: "Saeco",
+  melitta: "Melitta", sencor: "Sencor", gaggia: "Gaggia", sage: "Sage", lelit: "Lelit",
+  smeg: "Smeg", bosch: "Bosch", tefal: "Tefal", rowenta: "Rowenta", electrolux: "Electrolux", ecovacs: "Ecovacs",
+  anker: "Anker", soundcore: "Anker", belkin: "Belkin", niceboy: "Niceboy", iget: "iGET", carneo: "Carneo",
+  wacom: "Wacom", tonsil: "Tonsil", hibrew: "HiBREW", baseus: "Baseus", ugreen: "Ugreen", epico: "Epico",
+  panzerglass: "PanzerGlass", endorfy: "Endorfy", leica: "Leica", timemore: "Timemore", bialetti: "Bialetti",
+  roborock: "Roborock", dyson: "Dyson", tesla: "Tesla", eta: "ETA", lauben: "Lauben", gorenje: "Gorenje",
+};
+const SHOP_BRAND = { "istyle.cz": "Apple" };
+
+function kindOf(p) {
+  if (p.kind !== undefined) return p.kind;
+  const name = ` ${normalize(p.name)} `;
+  // příslušenství jen podle začátku názvu („Kabel Apple…“), ne „AirPods s nabíjecím pouzdrem“
+  const head = ` ${name.trim().split(" ").slice(0, 4).join(" ")} `;
+  let kind = KINDS.find(([k, byName]) => byName.test(k === ACCESSORY ? head : name))?.[0];
+  if (!kind) {
+    const watches = (state.index.watches || []).filter((w) => w.type !== "model" && p.watches.includes(w.id));
+    for (const w of watches) {
+      const text = normalize(`${w.name} ${w.url || ""}`);
+      kind = KINDS.find(([, , byWatch]) => byWatch && byWatch.test(text))?.[0];
+      if (kind) break;
+    }
+  }
+  return (p.kind = kind || OTHER);
+}
+
+function brandOf(p) {
+  if (p.brand !== undefined) return p.brand;
+  const words = normalize(p.name.replace(/'/g, "")).split(" ");
+  const hit = words.find((w) => BRANDS[w]);
+  if (hit) return (p.brand = BRANDS[hit]);
+  if (words[0] === "watch") return (p.brand = "Apple"); // „WATCH SE 3 44 …“ na Comforu
+  return (p.brand = SHOP_BRAND[p.shop] || OTHER);
+}
+
+function countBy(items, fn) {
+  const m = new Map();
+  for (const p of items) m.set(fn(p), (m.get(fn(p)) || 0) + 1);
+  // „Ostatní“ vždy na konec, jinak podle počtu
+  return [...m].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || b[1] - a[1] || a[0].localeCompare(b[0], "cs"));
+}
+
+function fillSelect(sel, allLabel, entries) {
+  const current = sel.value;
+  sel.replaceChildren(el("option", { value: "" }, allLabel),
+    ...entries.map(([v, n]) => el("option", { value: v }, `${v} (${n})`)));
+  sel.value = entries.some(([v]) => v === current) ? current : "";
+}
+
 /* ------------------------------------------------------------ produkty */
 
 function renderFilters() {
@@ -253,6 +338,18 @@ function renderFilters() {
   sel.replaceChildren(el("option", { value: "" }, "Všechna sledování"),
     ...(state.index.watches || []).map((w) => el("option", { value: w.id }, `${TYPE_LABEL[w.type]}: ${w.name}`)));
   sel.value = current;
+  renderKindChips();
+}
+
+function renderKindChips() {
+  const box = $("#kind-chips");
+  const active = $("#f-kind").value;
+  const live = state.index.products.filter((p) => !p.stale);
+  box.replaceChildren(
+    ...[["", live.length], ...countBy(live, kindOf)].map(([k, n]) =>
+      el("button", { type: "button", class: "chip", "aria-pressed": String(k === active),
+        onclick: () => { $("#f-kind").value = k; $("#f-brand").value = ""; state.shown = 48; renderProducts(); } },
+        k || "Vše", el("span", { class: "count" }, n))));
 }
 
 function productCard(p) {
@@ -260,7 +357,7 @@ function productCard(p) {
   return el("button", { class: "card" + (p.anomaly ? " deal" : ""), type: "button", onclick: () => openProduct(p.id) },
     el("div", { class: "img" }, img(p.image, p.name), p.anomaly ? el("span", { class: "pill" }, `−${Math.round(p.anomaly.drop_pct)} %`) : null),
     el("div", { class: "body" },
-      el("div", { class: "shop" }, p.shop, p.stale ? " · neaktuální" : ""),
+      el("div", { class: "shop" }, p.shop, " · ", kindOf(p), p.stale ? " · neaktuální" : ""),
       el("div", { class: "name", title: p.name }, p.name),
       el("div", { class: "price" }, fmtCzk(p.price),
         chg ? el("span", { class: "small " + (chg < 0 ? "chg-down" : "chg-up") }, "  ", fmtPct(chg)) : null),
@@ -274,7 +371,16 @@ function renderProducts() {
   const q = normalize($("#q").value || "");
   const wid = $("#f-watch").value;
   const sort = $("#f-sort").value;
-  let items = state.index.products.filter((p) => (!wid || p.watches.includes(wid)) && (!q || normalize(p.name).includes(q)));
+  const base = state.index.products.filter((p) => (!wid || p.watches.includes(wid)) && (!q || normalize(p.name).includes(q)));
+  const kindSel = $("#f-kind");
+  fillSelect(kindSel, "Všechny druhy", countBy(base, kindOf));
+  const kind = kindSel.value;
+  const ofKind = base.filter((p) => !kind || kindOf(p) === kind);
+  const brandSel = $("#f-brand");
+  fillSelect(brandSel, "Všechny značky", countBy(ofKind, brandOf));
+  const brand = brandSel.value;
+  renderKindChips();
+  let items = ofKind.filter((p) => !brand || brandOf(p) === brand);
   const by = {
     vs_median: (a, b) => a.vs_median30_pct - b.vs_median30_pct,
     change: (a, b) => a.change_pct - b.change_pct,
@@ -393,6 +499,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (saved && $(`#tab-${saved}`)) switchTab(saved);
   $("#q").addEventListener("input", () => { state.shown = 48; renderProducts(); });
   $("#f-watch").addEventListener("change", () => { state.shown = 48; renderProducts(); });
+  $("#f-kind").addEventListener("change", () => { $("#f-brand").value = ""; state.shown = 48; renderProducts(); });
+  $("#f-brand").addEventListener("change", () => { state.shown = 48; renderProducts(); });
   $("#f-sort").addEventListener("change", renderProducts);
   $("#more").addEventListener("click", () => { state.shown += 48; renderProducts(); });
   $("#d-close").addEventListener("click", () => $("#detail").close());

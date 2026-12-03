@@ -76,6 +76,7 @@ code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-
 
 main { padding-top: 20px; padding-bottom: 64px; }
 .section-head p { margin: 0 0 16px; max-width: 72ch; }
+.banner li { overflow-wrap: anywhere; }
 .banner { background: var(--warn-bg); color: var(--warn-text); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
 .banner ul { margin: 4px 0 0; padding-left: 18px; }
 .banner p { margin: 6px 0 0; }
@@ -151,6 +152,14 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1
 .filters { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
 .filters input { flex: 2 1 220px; width: auto; }
 .filters select { flex: 1 1 160px; width: auto; }
+.chips { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.chip {
+  flex: none; display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; cursor: pointer;
+}
+.chip .count { color: var(--muted); font-size: 12px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.chip[aria-pressed="true"] .count { background: transparent; color: inherit; opacity: .8; }
 
 /* detail */
 dialog {

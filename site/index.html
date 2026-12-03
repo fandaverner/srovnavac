@@ -93,8 +93,11 @@
 
     <!-- ===================== PRODUKTY ===================== -->
     <section id="tab-products" class="tab" role="tabpanel" hidden>
+      <div id="kind-chips" class="chips" role="group" aria-label="Druh zboží"></div>
       <div class="filters">
         <input id="q" type="search" placeholder="Hledat v produktech…" aria-label="Hledat">
+        <select id="f-kind" aria-label="Druh zboží" hidden><option value="">Všechny druhy</option></select>
+        <select id="f-brand" aria-label="Značka"><option value="">Všechny značky</option></select>
         <select id="f-watch" aria-label="Sledování"><option value="">Všechna sledování</option></select>
         <select id="f-sort" aria-label="Řazení">
           <option value="vs_median">Nejvíc pod běžnou cenou</option>
