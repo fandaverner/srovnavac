@@ -22,7 +22,7 @@ from .extract import Offer, canonical_url, extract_listing, extract_product, par
 log = logging.getLogger(__name__)
 
 _JS_COMMON = r"""
-const RE = /(\d{1,3}(?:[\s  .]\d{3})+|\d{3,7})(?:,(?:\d{1,2}|-+))?\s?(?:Kč|CZK)/;
+const RE = /(\d{1,3}(?:[\s  .]\d{3})+|\d{3,7})(?:[.,]\d{1,2})?(?:\s?(?:Kč|CZK)|,[-–]+(?:\s?(?:Kč|CZK))?)/;
 const BAD = /měs|ušetř|úspor|splát|doprav|bod|záloh|cashback|výkup|bonus/i;
 function struck(el) {
   for (let i = 0; el && i < 4; i++, el = el.parentElement) {
@@ -48,6 +48,8 @@ function priceNodes(root) {
     const el = n.parentElement;
     if (!el || el.closest('script, style, noscript, header, footer, nav, [aria-hidden="true"]')) continue;
     const own = (el.textContent || '').slice(0, 160);
+    const near = el.parentElement ? (el.parentElement.textContent || '') : '';
+    if (/bez\s*DPH/i.test(own) || (near.length < 80 && /bez\s*DPH/i.test(near))) continue;
     if (BAD.test(own) || /[−-]\s*\d/.test(own.replace(m[0], '').slice(0, 3))) continue;
     if (struck(el) || !visible(el)) continue;
     const cs = getComputedStyle(el);
@@ -82,7 +84,10 @@ _JS_LISTING = _JS_COMMON + r"""
     if (!box || (box.innerText || '').length > 1500) continue;
     const outer = outerLink(box);
     const inner = innerLinks(box);
+    // blok s odkazy na víc produktů je seznam, ne karta (cena bez vlastní karty)
+    if (!outer && new Set(inner.map(a => a.href.split(/[?#]/)[0])).size >= 3) continue;
     const main = outer || inner.find(a => a.querySelector('img')) || inner.find(a => (a.innerText || '').trim().length > 8) || inner[0];
+    if (!main) continue;
     found.push({ box, main, p });
   }
   // odkaz sdílený mnoha kartami (např. „výkup“, „splátky“) není odkaz na produkt
@@ -181,7 +186,7 @@ class Renderer:
             page.goto(url, wait_until="domcontentloaded")
             try:
                 page.wait_for_function(
-                    r"/\d[\d\s .]{2,}\s?(Kč|CZK)/.test(document.body ? document.body.innerText : '')",
+                    r"/\d[\d\s .]{2,}(\s?(Kč|CZK)|,[-–])/.test(document.body ? document.body.innerText : '')",
                     timeout=20000,
                 )
             except Exception:

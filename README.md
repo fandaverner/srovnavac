@@ -92,8 +92,19 @@ Ověřeno 3. 12. 2026 přímo na GitHub Actions:
 | iStyle (istyle.cz) | ✅ | jen Apple, cena „od“ za základní variantu |
 | Comfor (comfor.cz) | ✅ | telefony, tablety, hodinky, notebooky, sluchátka, monitory |
 | Xzone (xzone.cz) | ✅ | konzole a hry (výpis PS5 konzolí zatím ceny nenačte) |
+| Softcom (softcom.cz) | ✅ | telefony, notebooky, tablety, hodinky, konzole |
+| K24 (k24.cz) | ✅ | tablety, monitory, sluchátka |
+| Huramobil (huramobil.cz) | ✅ | mobilní telefony |
+| iMobily (imobily.eu) | ✅ | mobilní telefony, výpis obsahuje i starší a použité modely |
+| FotoŠkoda (fotoskoda.cz) | ✅ | fotoaparáty |
+| Kávovary.cz | ✅ | kávovary, bere se cena s DPH |
 | Datart, Alza | ❌ blokují | fungují ze sběru na vlastním počítači |
-| Heureka, Allegro/CZC, Smarty, Planeo, TS Bohemia, Electroworld, Mall | ❌ blokují | |
+| Heureka, Allegro/CZC, Smarty, Planeo, TS Bohemia, Electroworld, Mall, OnlineShop, EuroKing, Kaufland, iWant | ❌ blokují | 403 nebo ochrana proti robotům |
+| Mironet, Megapixel | ❌ | chtějí captchu |
+| Suntech | ❌ | robots.txt zakazuje kategorie |
+| ExaSoft | ❌ | chyba SSL certifikátu |
+| AB COM, GM Electronic, 100Mega | ⚠️ | velkoobchod nebo bez cen ve výpisu |
+| ElektroCZ, ETA, Bohemia Computers | ⚠️ | nevhodné výpisy (vestavné spotřebiče, chybějící kategorie, hlavně příslušenství) |
 | Kasa, Euronics, 4home | ⚠️ | odpoví, ale ceny se v prohlížeči nenačtou |
 | Notino, Decathlon, Sportisimo, Rohlík, Lékárna.cz, Pilulka, Mountfield, BScom | ❌ blokují | ochrana proti robotům (Cloudflare) |
 
