@@ -48,3 +48,9 @@ def test_rendered_listing_whole_card_is_link(renderer):
         "Samsung Galaxy A16 4GB/128GB": (4490, "https://www.mp.cz/samsung-galaxy-a16-p-1"),
         "Samsung Galaxy A26 6GB/128GB": (5990, "https://www.mp.cz/samsung-galaxy-a26-p-2"),
     }
+
+
+def test_rendered_listing_price_formats(renderer):
+    offers = renderer.listing("https://www.fotoskoda.cz/digitalni-fotoaparaty/", html=fixture("rendered_listing_formats.html"))
+    got = {o.name: o.price for o in offers}
+    assert got == {"Canon EOS R6 Mark III tělo": 94490, "Samsung Galaxy S26 12GB/256GB Black": 19490, "Nikon Z5 II": 42990}

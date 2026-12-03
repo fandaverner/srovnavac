@@ -7,13 +7,11 @@ C = {
  "sc-telefony": "https://www.softcom.cz/eshop/telefony_c332.html", "sc-notebooky": "https://www.softcom.cz/eshop/notebooky_c4533.html",
  "sc-tablety": "https://www.softcom.cz/eshop/tablety-ctecky-knih_c8733.html", "sc-hodinky": "https://www.softcom.cz/eshop/chytre-hodinky_c14783.html",
  "sc-konzole": "https://www.softcom.cz/eshop/herni-konzole_c1312.html",
- "k24-tablety": "https://www.k24.cz/category/8923/Tablety.html", "k24-monitory": "https://www.k24.cz/category/1251/Monitory.html",
- "k24-sluchatka": "https://www.k24.cz/category/8077/Sluchatka.html",
- "bpc-notebooky": "https://www.bohemiapc.cz/pocitace-notebooky-prislusenstvi/notebooky-a-ultrabooky/", "bpc-mobily": "https://www.bohemiapc.cz/elektronika/mobilni-telefony-a-tablety/",
- "hura-mobily": "https://www.huramobil.cz/mobilni-telefony/", "imob-mobily": "https://www.imobily.eu/mobilni-telefony",
  "fs-foto": "https://www.fotoskoda.cz/digitalni-fotoaparaty/", "fs-ff": "https://www.fotoskoda.cz/full-frame-fotoaparaty/",
- "eta-vysavace": "https://www.eta.cz/vysavace/", "kav-kavovary": "https://www.kavovary.cz/59-kavovary-a-espressa",
- "abcom": "https://www.abcom.cz/", "elektrocz": "https://www.elektrocz.com/",
+ "mp-telefony": "https://www.mp.cz/telefony?quality=novy", "cf-notebooky": "https://www.comfor.cz/notebooky-notebooky",
+ "is-mbp": "https://istyle.cz/collections/macbook-pro", "xz-switch2": "https://www.xzone.cz/nintendo-switch-2-switch-2-konzole",
+ "k24-tablety": "https://www.k24.cz/category/8923/Tablety.html", "hura-mobily": "https://www.huramobil.cz/mobilni-telefony/",
+ "imob-mobily": "https://www.imobily.eu/mobilni-telefony", "kav-kavovary": "https://www.kavovary.cz/59-kavovary-a-espressa",
 }
 tmp = Path(tempfile.mkdtemp()); (tmp / "config").mkdir()
 shutil.copy("config/settings.json", tmp / "config/settings.json")
