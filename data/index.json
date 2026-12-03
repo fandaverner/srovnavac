@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T11:17:46+00:00",
+  "generated_at": "2026-12-03T11:28:16+00:00",
   "date": "2026-12-03",
   "repo": "fandaverner/srovnavac",
   "runner": "github-hosted",
@@ -323,7 +323,7 @@
       "date": "2026-12-03",
       "ok": false,
       "count": 0,
-      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.datart.cz', port=443): Max retries exceeded with url: /mobilni-telefony.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.datart.cz', port=443) at 0x710abceb35f0>, 'Connection to www.datart.cz timed out. (connect timeout=30.0)'))"
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.datart.cz', port=443): Max retries exceeded with url: /mobilni-telefony.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.datart.cz', port=443) at 0x7917842af980>, 'Connection to www.datart.cz timed out. (connect timeout=30.0)'))"
     },
     {
       "watch": "w-alza-mobily",
@@ -975,7 +975,7 @@
       "name": "NIKON Z8 tělo",
       "url": "https://www.fotoskoda.cz/nikon-z8-telo/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/199255/1761909472/nikon_z8.webp?s=7bf8b33bdea09cbb87f8295a593afd85",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/199255/1761909472/nikon_z8.webp?s=7bf8b33bdea09cbb87f8295a593afd85",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -1312,7 +1312,7 @@
       "name": "Lenovo Idea Tab 11'' (TB336FU) 4/128 GB WiFi (ZAFR0360PL) šedý + stylus",
       "url": "https://www.k24.cz/product/1039727/Lenovo_Idea_Tab_11_TB336FU_4_128_GB_WiFi_ZAFR0360PL_sedy_stylus.html",
       "shop": "k24.cz",
-      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
+      "image": "https://static.k24.cz/product-picture/5/TABLENZAFR0360PL-1.jpg",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -1965,7 +1965,7 @@
       "name": "CANON EOS R6 Mark III",
       "url": "https://www.fotoskoda.cz/canon-eos-r6-mark-iii/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/226110/1762422965/canon_r6iii_1.webp?s=fa73af56accf067c428ce65c537473cf",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/226110/1762422965/canon_r6iii_1.webp?s=fa73af56accf067c428ce65c537473cf",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -2092,7 +2092,7 @@
       "name": "Lenovo Idea Tab Pro Gen 2 (TB390FU) (ZAHD0355PL) 13'' 8GB/128GB WiFi šedý + KB + stylus",
       "url": "https://www.k24.cz/product/1025781/Lenovo_Idea_Tab_Pro_Gen_2_TB390FU_ZAHD0355PL_13_8GB_128GB_WiFi_sedy_KB_stylus.html",
       "shop": "k24.cz",
-      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
+      "image": "https://static.k24.cz/product-picture/5/TABLENZAHD0355PL-1.jpg",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -2155,7 +2155,7 @@
       "name": "Bose QuietComfort černé",
       "url": "https://www.k24.cz/product/910562/Bose_QuietComfort_cerne.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/SLMIK_U680-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -2218,7 +2218,7 @@
       "name": "Samsung Odyssey G9 S49FG910EU",
       "url": "https://www.k24.cz/product/965260/Samsung_Odyssey_G9_S49FG910EU.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/MONLS49FG910EUXEN-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -2577,7 +2577,7 @@
       "name": "CANON EOS RP tělo",
       "url": "https://www.fotoskoda.cz/canon-eos-rp-telo/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/176789/1615889842/canon-eos-rp-01.webp?s=998094f1a480f218e44712713d0d00a2",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/176789/1615889842/canon-eos-rp-01.webp?s=998094f1a480f218e44712713d0d00a2",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -2640,7 +2640,7 @@
       "name": "SteelSeries Arctis Nova 3 WL PC bílý",
       "url": "https://www.k24.cz/product/1006685/SteelSeries_Arctis_Nova_3_WL_PC_bily.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/61776-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -3249,7 +3249,7 @@
       "name": "SONY Alpha A7C II tělo stříbrné",
       "url": "https://www.fotoskoda.cz/sony-alpha-a7c-ii-telo-stribrny/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/202191/1693323811/1-ilce-7cm2-product-shot-front-view-silver-large_crop.webp?s=79e876d464b7c82be269074a9d0930f5",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/202191/1693323811/1-ilce-7cm2-product-shot-front-view-silver-large_crop.webp?s=79e876d464b7c82be269074a9d0930f5",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -3691,7 +3691,7 @@
       "name": "SteelSeries Arctis Nova 3XW White",
       "url": "https://www.k24.cz/product/979802/SteelSeries_Arctis_Nova_3XW_White.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/61690-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -3712,7 +3712,7 @@
       "name": "CANON EOS R8 + RF 24-50 mm",
       "url": "https://www.fotoskoda.cz/canon-eos-r8-rf-24-50-mm/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/196483/1714483441/canon_eos_r8.webp?s=fff8ca0fe3723fdd614a919d2b2fdd37",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/196483/1714483441/canon_eos_r8.webp?s=fff8ca0fe3723fdd614a919d2b2fdd37",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -3922,7 +3922,7 @@
       "name": "Tonsil R35BT černé",
       "url": "https://www.k24.cz/product/843462/Tonsil_R35BT_cerne.html",
       "shop": "k24.cz",
-      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
+      "image": "https://static.k24.cz/product-picture/5/R35BTBLACK-1.jpg",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -4300,7 +4300,7 @@
       "name": "FUJIFILM X-T6 + 16-50 mm černý",
       "url": "https://www.fotoskoda.cz/fujifilm-x-t6-16-50-mm-cerny/",
       "shop": "fotoskoda.cz",
-      "image": "https://static5.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/238610/1796222763/x-t6_front_xf16-50_black.webp?s=00b8feceda1e6365d796cbd6a8fd19bf",
+      "image": "https://static1.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/238610/1796222763/x-t6_front_xf16-50_black.webp?s=00b8feceda1e6365d796cbd6a8fd19bf",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -5101,7 +5101,7 @@
       "name": "FUJIFILM X-T6 + 16-50 mm stříbrný",
       "url": "https://www.fotoskoda.cz/fujifilm-x-t6-16-50-mm-stribrny/",
       "shop": "fotoskoda.cz",
-      "image": "https://static5.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/238611/1796223634/x-t6_front_xf16-50_silver.webp?s=8208caf19e99bbde621eb1d183d62242",
+      "image": "https://static1.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/238611/1796223634/x-t6_front_xf16-50_silver.webp?s=8208caf19e99bbde621eb1d183d62242",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -5714,7 +5714,7 @@
       "name": "Honor Pad 20 6GB/256GB WiFi šedý + KB + stylus",
       "url": "https://www.k24.cz/product/1028166/Honor_Pad_20_6GB_256GB_WiFi_sedy_KB_stylus.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/TABHON205301AUF-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -5819,7 +5819,7 @@
       "name": "NIKON D850",
       "url": "https://www.fotoskoda.cz/nikon-d850/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/140778/1503553814/1503553814-d850-body.webp?s=fd487d5e075b8335a056a320fea2b780",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/140778/1503553814/1503553814-d850-body.webp?s=fd487d5e075b8335a056a320fea2b780",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -6051,7 +6051,7 @@
       "name": "FUJIFILM X-T6 tělo stříbrné",
       "url": "https://www.fotoskoda.cz/fujifilm-x-t6-telo-stribrne/",
       "shop": "fotoskoda.cz",
-      "image": "https://static5.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/238609/1796222634/x-t6_front_cmos_silver.webp?s=626e84bbbcf093f92c6c86c41bd13c68",
+      "image": "https://static1.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/238609/1796222634/x-t6_front_cmos_silver.webp?s=626e84bbbcf093f92c6c86c41bd13c68",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -6283,7 +6283,7 @@
       "name": "CANON EOS R8",
       "url": "https://www.fotoskoda.cz/canon-eos-r8/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/196482/1772527069/canon_eos_r8_7.webp?s=81adb74cd7519763cf36524e6142ae04",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/196482/1772527069/canon_eos_r8_7.webp?s=81adb74cd7519763cf36524e6142ae04",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -6831,7 +6831,7 @@
       "name": "AOC 24G50F",
       "url": "https://www.k24.cz/product/1024164/AOC_24G50F.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/MONLCD590049653724G50F-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -6978,7 +6978,7 @@
       "name": "NIKON Z5 + 24-70 mm",
       "url": "https://www.fotoskoda.cz/nikon-z5-24-70-mm/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/177237/1619776802/nikon-z5-24-70-mm-01.webp?s=4ef7e94bc1641249fb48b2c052dd8a1f",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/177237/1619776802/nikon-z5-24-70-mm-01.webp?s=4ef7e94bc1641249fb48b2c052dd8a1f",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -7062,7 +7062,7 @@
       "name": "Samsung S37FG750EU",
       "url": "https://www.k24.cz/product/980055/Samsung_S37FG750EU.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/MONLCD590049653730553-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -7335,7 +7335,7 @@
       "name": "NIKON Z5 II",
       "url": "https://www.fotoskoda.cz/nikon-z5ii/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/219428/1743671613/nikon_z5_ii_img1.webp?s=2f35fe42e760d92f6d9f265416eac4da",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/219428/1743671613/nikon_z5_ii_img1.webp?s=2f35fe42e760d92f6d9f265416eac4da",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -8051,7 +8051,7 @@
       "name": "Acer Nitro KG240YP0BI",
       "url": "https://www.k24.cz/product/1015820/Acer_Nitro_KG240YP0BI.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/MONL4711721022962-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -8199,7 +8199,7 @@
       "name": "HUAWEI FreeBuds SE 2 bílé",
       "url": "https://www.k24.cz/product/849849/HUAWEI_FreeBuds_SE_2_bile.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/187968-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -8262,7 +8262,7 @@
       "name": "NIKON Z6 II + 24-70 mm",
       "url": "https://www.fotoskoda.cz/nikon-z6-ii-24-70-mm/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/174758/1602666989/nikon-z6-ii-24-70.webp?s=c70f04eb1f24c5352383a9fc9b91fc1d",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/174758/1602666989/nikon-z6-ii-24-70.webp?s=c70f04eb1f24c5352383a9fc9b91fc1d",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -8831,7 +8831,7 @@
       "name": "Samsung Galaxy Tab S10 FE+ 13.1 WiFi 256GB šedý (X620) stylus S-Pen",
       "url": "https://www.k24.cz/product/963809/Samsung_Galaxy_Tab_S10_FE_13_1_WiFi_256GB_sedy_X620_stylus_S_Pen.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/NBTAB5901386789333-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -9020,7 +9020,7 @@
       "name": "ENDORFY VIRO Plus USB EY1A001",
       "url": "https://www.k24.cz/product/788102/ENDORFY_VIRO_Plus_USB_EY1A001.html",
       "shop": "k24.cz",
-      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
+      "image": "https://static.k24.cz/product-picture/5/SLMIK_U163-1.jpg",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -9083,7 +9083,7 @@
       "name": "Samsung Essential G3 LS24HG350EUXEN – 144 Hz | Full HD | zakřivený VA | 24''",
       "url": "https://www.k24.cz/product/1040074/Samsung_Essential_G3_LS24HG350EUXEN_-_144_Hz_Full_HD_zakriveny_VA_24_.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/MONLCD590049653731310-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -9146,7 +9146,7 @@
       "name": "LEICA Q3",
       "url": "https://www.fotoskoda.cz/leica-q3/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/199649/1685010930/leica_q3_titulni-foto.webp?s=0c3b7386c03192a6a4d56046207ca2b7",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/199649/1685010930/leica_q3_titulni-foto.webp?s=0c3b7386c03192a6a4d56046207ca2b7",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -9335,7 +9335,7 @@
       "name": "SteelSeries Arctis Nova 7P Gen 2 bílý",
       "url": "https://www.k24.cz/product/1011669/SteelSeries_Arctis_Nova_7P_Gen_2_bily.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/61745-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -9738,7 +9738,7 @@
       "name": "SONY Alpha A7R V",
       "url": "https://www.fotoskoda.cz/sony-alpha-a7r-v/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/192983/1666795559/sony_a7rv.webp?s=739c8f76c73dfe8a60273f7f8ca3dbee",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/192983/1666795559/sony_a7rv.webp?s=739c8f76c73dfe8a60273f7f8ca3dbee",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -10160,7 +10160,7 @@
       "name": "NIKON Z6 II",
       "url": "https://www.fotoskoda.cz/nikon-z6-ii/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/174757/1751298803/nikon_z6_ii_img1_2048px.webp?s=0e83206776266e29e58819ebbc47fd13",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/174757/1751298803/nikon_z6_ii_img1_2048px.webp?s=0e83206776266e29e58819ebbc47fd13",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -10370,7 +10370,7 @@
       "name": "Lenovo Tab Plus Gen 2 (TB355FU) (ZAHT0144PL) 12.1'' 8GB/128GB WiFi šedý",
       "url": "https://www.k24.cz/product/1025782/Lenovo_Tab_Plus_Gen_2_TB355FU_ZAHT0144PL_12_1_8GB_128GB_WiFi_sedy.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/TABLENZAHT0144PL-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -10645,7 +10645,7 @@
       "name": "Acer XV272UX1bmiiprx",
       "url": "https://www.k24.cz/product/995023/Acer_XV272UX1bmiiprx.html",
       "shop": "k24.cz",
-      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
+      "image": "https://static.k24.cz/product-picture/5/MONLCD590049653730861-1.jpg",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -10834,7 +10834,7 @@
       "name": "Huawei FreeBuds Neo růžové",
       "url": "https://www.k24.cz/product/1026372/Huawei_FreeBuds_Neo_ru-ove.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/55039439-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -11315,6 +11315,27 @@
       "days": 1
     },
     {
+      "id": "caff7abff53c",
+      "name": "MSI MAG 322URDF E16",
+      "url": "https://www.k24.cz/product/985627/MSI_MAG_322URDF_E16.html",
+      "shop": "k24.cz",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-k24-monitory"
+      ],
+      "price": 10061.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 10061.0,
+      "max_price": 10061.0,
+      "median30": 10061.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "ccd6dbf2b275",
       "name": "12\" Blackview MEGA 2 LTE 12/256GB Celestial šedý",
       "url": "https://www.comfor.cz/12-blackview-mega-2-lte-12-256gb-celestial-sedy",
@@ -11424,7 +11445,7 @@
       "name": "SONY Alpha A7 III",
       "url": "https://www.fotoskoda.cz/sony-alpha-a7-iii-telo/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/148339/1784544866/sony-a7-iii.webp?s=409b73d2037c7b01fcba927c3cd4769e",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/148339/1784544866/sony-a7-iii.webp?s=409b73d2037c7b01fcba927c3cd4769e",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -11638,7 +11659,7 @@
       "name": "FUJIFILM XF 50-140 mm f/2,8 R LM OIS WR",
       "url": "https://www.fotoskoda.cz/fujifilm-xf-50-140-mm-f-4-r-lm-ois-wr/",
       "shop": "fotoskoda.cz",
-      "image": "https://static5.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/111164/1410878687/1410878687-xf50-140mm-1e34c23472.webp?s=4800d9b0bb8697c825ede0eeedae944e",
+      "image": "https://static1.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/111164/1410878687/1410878687-xf50-140mm-1e34c23472.webp?s=4800d9b0bb8697c825ede0eeedae944e",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -11723,7 +11744,7 @@
       "name": "SteelSeries Arctis Nova 3XW Lavender",
       "url": "https://www.k24.cz/product/979801/SteelSeries_Arctis_Nova_3XW_Lavender.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/61693-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -11829,7 +11850,7 @@
       "name": "Honor Pad 20 6GB/128GB 5G šedý",
       "url": "https://www.k24.cz/product/1028168/Honor_Pad_20_6GB_128GB_5G_sedy.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/TABHON205301AUGE-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -11850,7 +11871,7 @@
       "name": "CANON EOS RP + RF 24-105 mm f/4-7,1",
       "url": "https://www.fotoskoda.cz/canon-eos-rp-rf-24-105-mm-f-4-7-1/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/169740/1588089135/canon-eos-rp-rf-24-105-mm-f-4-7-1-01.webp?s=962e7180fdb7a6acd1c1aca61fcd7361",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/169740/1588089135/canon-eos-rp-rf-24-105-mm-f-4-7-1-01.webp?s=962e7180fdb7a6acd1c1aca61fcd7361",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -12039,7 +12060,7 @@
       "name": "Logitech G733 Lightspeed černé 981-000864",
       "url": "https://www.k24.cz/product/700046/Logitech_G733_Lightspeed_cerne_981_000864.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/SLLOG733LIGHTSPEEDBLACK-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -12123,7 +12144,7 @@
       "name": "NIKON Z6 III",
       "url": "https://www.fotoskoda.cz/nikon-z6-iii/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/210745/1719476542/nikon-z6iii-1.webp?s=308c1518cfd2b725393defff4505229c",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/210745/1719476542/nikon-z6iii-1.webp?s=308c1518cfd2b725393defff4505229c",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -12249,7 +12270,7 @@
       "name": "Acer PM161QB1bmiuux",
       "url": "https://www.k24.cz/product/964842/Acer_PM161QB1bmiuux.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/MONLCD59PM16-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -12522,7 +12543,7 @@
       "name": "FUJIFILM X-T6 tělo černé",
       "url": "https://www.fotoskoda.cz/fujifilm-x-t6-telo-cerne/",
       "shop": "fotoskoda.cz",
-      "image": "https://static5.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/238608/1796222131/x-t6_front_cmos_black.webp?s=f721661281370e6a3c54bf6b979540d1",
+      "image": "https://static1.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/238608/1796222131/x-t6_front_cmos_black.webp?s=f721661281370e6a3c54bf6b979540d1",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -12733,7 +12754,7 @@
       "name": "SONY Alpha A7 IV tělo",
       "url": "https://www.fotoskoda.cz/sony-alpha-a7-iv-telo/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/181501/1634826784/sony-a7-iv_new_ilce_oct21_lcd_side_front-large_qhd_cropped.webp?s=1086fe3b72e952b6dc40bdf6fd40921d",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/181501/1634826784/sony-a7-iv_new_ilce_oct21_lcd_side_front-large_qhd_cropped.webp?s=1086fe3b72e952b6dc40bdf6fd40921d",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -12755,7 +12776,7 @@
       "name": "ASUS ROG Swift OLED PG27AQWP-G Edition 20",
       "url": "https://www.k24.cz/product/1023074/ASUS_ROG_Swift_OLED_PG27AQWP_G_Edition_20.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/MONLPG27AQWPG-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -12860,7 +12881,7 @@
       "name": "Honor Pad X8b 4GB/128GB WiFi šedý",
       "url": "https://www.k24.cz/product/1028175/Honor_Pad_X8b_4GB_128GB_WiFi_sedy.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/TABHONX8B5301ARMU-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -13133,7 +13154,7 @@
       "name": "SONY Alpha A7C II tělo černé",
       "url": "https://www.fotoskoda.cz/sony-alpha-a7c-ii-telo-cerny/",
       "shop": "fotoskoda.cz",
-      "image": "https://static6.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/202190/1693323761/1-ilce-7cm2-product-shot-front-view-black-large_crop.webp?s=11ab0d0f82f8df81d68538eebff3a4cb",
+      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/202190/1693323761/1-ilce-7cm2-product-shot-front-view-black-large_crop.webp?s=11ab0d0f82f8df81d68538eebff3a4cb",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -13239,7 +13260,7 @@
       "name": "Acer EK251Q P6",
       "url": "https://www.k24.cz/product/991959/Acer_EK251Q_P6.html",
       "shop": "k24.cz",
-      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
+      "image": "https://static.k24.cz/product-picture/5/MONLCD590049653730837-1.jpg",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -13344,7 +13365,7 @@
       "name": "LG UltraGear Evo AI 32GX870B-B - 480Hz Full HD | 240Hz 4K | Tandem OLED | 31.5'' | HDR500 | USB-C PD90W",
       "url": "https://www.k24.cz/product/1021577/LG_UltraGear_Evo_AI_32GX870B_B_480Hz_Full_HD_240Hz_4K_Tandem_OLED_31_5_HDR500_USB_C_PD90W.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/MONL32GX870B-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -13386,7 +13407,7 @@
       "name": "Endorfy VIRO Infra EY1A003",
       "url": "https://www.k24.cz/product/788100/Endorfy_VIRO_Infra_EY1A003.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/SLMIK_U161-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -13724,7 +13745,7 @@
       "name": "ZEUSLAP ZB14",
       "url": "https://www.k24.cz/product/991602/ZEUSLAP_ZB14.html",
       "shop": "k24.cz",
-      "image": "https://static.k24.cz/product-picture/5/MONLCD590049653730829-1.jpg",
+      "image": "https://front.k24.cz/cz-k24/img/spinner.gif",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
