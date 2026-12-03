@@ -198,5 +198,109 @@
     "url": "https://www.xzone.cz/nintendo-switch-2-switch-2-konzole",
     "pages": 2,
     "created": "2026-12-03"
+  },
+  {
+    "id": "w-softcom-telefony",
+    "type": "category",
+    "name": "Telefony – Softcom",
+    "url": "https://www.softcom.cz/telefony_c332",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-softcom-notebooky",
+    "type": "category",
+    "name": "Notebooky – Softcom",
+    "url": "https://www.softcom.cz/notebooky_c4533",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-softcom-tablety",
+    "type": "category",
+    "name": "Tablety a čtečky – Softcom",
+    "url": "https://www.softcom.cz/tablety-ctecky-knih_c8733",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-softcom-hodinky",
+    "type": "category",
+    "name": "Chytré hodinky – Softcom",
+    "url": "https://www.softcom.cz/chytre-hodinky_c14783",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-softcom-konzole",
+    "type": "category",
+    "name": "Herní konzole – Softcom",
+    "url": "https://www.softcom.cz/herni-konzole_c1312",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-k24-tablety",
+    "type": "category",
+    "name": "Tablety – K24",
+    "url": "https://www.k24.cz/category/8923/Tablety.html",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-k24-monitory",
+    "type": "category",
+    "name": "Monitory – K24",
+    "url": "https://www.k24.cz/category/1251/Monitory.html",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-k24-sluchatka",
+    "type": "category",
+    "name": "Sluchátka – K24",
+    "url": "https://www.k24.cz/category/8077/Sluchatka.html",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-huramobil-telefony",
+    "type": "category",
+    "name": "Mobilní telefony – Huramobil",
+    "url": "https://www.huramobil.cz/mobilni-telefony/",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-imobily-telefony",
+    "type": "category",
+    "name": "Mobilní telefony – iMobily",
+    "url": "https://www.imobily.eu/mobilni-telefony",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-fotoskoda-foto",
+    "type": "category",
+    "name": "Digitální fotoaparáty – FotoŠkoda",
+    "url": "https://www.fotoskoda.cz/digitalni-fotoaparaty",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-fotoskoda-fullframe",
+    "type": "category",
+    "name": "Full-frame fotoaparáty – FotoŠkoda",
+    "url": "https://www.fotoskoda.cz/full-frame-fotoaparaty",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-kavovary",
+    "type": "category",
+    "name": "Kávovary a espressa – Kávovary.cz",
+    "url": "https://www.kavovary.cz/59-kavovary-a-espressa",
+    "pages": 2,
+    "created": "2026-12-03"
   }
 ]
