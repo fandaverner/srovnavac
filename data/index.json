@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T11:03:35+00:00",
+  "generated_at": "2026-12-03T11:17:46+00:00",
   "date": "2026-12-03",
   "repo": "fandaverner/srovnavac",
   "runner": "github-hosted",
@@ -306,6 +306,13 @@
       "name": "Kávovary a espressa – Kávovary.cz",
       "url": "https://www.kavovary.cz/59-kavovary-a-espressa",
       "pages": 2,
+      "created": "2026-12-03"
+    },
+    {
+      "type": "model",
+      "keywords": "Motorola Moto G57 Power",
+      "name": "Motorola Moto G57 Power",
+      "id": "w-a791089b",
       "created": "2026-12-03"
     }
   ],
