@@ -15,7 +15,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import anomaly
+from . import anomaly, render
 from .extract import Offer, extract_listing, extract_product, guess_page_url, next_page_url
 from .fetch import BlockedByRobots, Fetcher
 from .watches import matches_model, most_sensitive, rule_for
@@ -50,7 +50,7 @@ def write_json(path: Path, data, compact: bool = False) -> None:
 # ------------------------------------------------------------------ sběr
 
 
-def collect_category(fetcher: Fetcher, watch: dict) -> list[Offer]:
+def collect_category(fetcher: Fetcher, watch: dict, renderer=None) -> list[Offer]:
     url = watch["url"]
     pages = int(watch.get("pages", 2))
     offers: dict[str, Offer] = {}
@@ -64,6 +64,10 @@ def collect_category(fetcher: Fetcher, watch: dict) -> list[Offer]:
             log.info("%s: stránka %d nedostupná (%s)", watch["url"], page, exc)
             break
         found = extract_listing(html, url)
+        if page == 1 and not found and renderer is not None:
+            # obchod doplňuje ceny až JavaScriptem → vykreslit v prohlížeči (jen 1. stránku)
+            log.info("%s: bez cen v HTML, vykresluji v prohlížeči", url)
+            return renderer.listing(url)
         new = [o for o in found if o.url not in offers]
         for offer in new:
             offers[offer.url] = offer
@@ -76,9 +80,12 @@ def collect_category(fetcher: Fetcher, watch: dict) -> list[Offer]:
     return list(offers.values())
 
 
-def collect_product(fetcher: Fetcher, watch: dict) -> list[Offer]:
+def collect_product(fetcher: Fetcher, watch: dict, renderer=None) -> list[Offer]:
     html = fetcher.get(watch["url"])
     offer = extract_product(html, watch["url"])
+    if offer is None and renderer is not None:
+        log.info("%s: bez ceny v HTML, vykresluji v prohlížeči", watch["url"])
+        offer = renderer.product(watch["url"])
     return [offer] if offer else []
 
 
@@ -203,6 +210,7 @@ def build(root: Path, today: str, statuses: list[dict], repo: str | None) -> lis
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "date": today,
             "repo": repo,
+            "runner": os.environ.get("RUNNER_ENVIRONMENT"),
             "watches": watches,
             "status": statuses,
             "products": index,
@@ -229,7 +237,7 @@ def notification_markdown(new_alerts: list[dict], site_url: str | None) -> str:
 # ------------------------------------------------------------------ main
 
 
-def run(root: Path, today: str | None = None, fetcher: Fetcher | None = None) -> list[dict]:
+def run(root: Path, today: str | None = None, fetcher: Fetcher | None = None, renderer=None) -> list[dict]:
     today = today or date.today().isoformat()
     settings = read_json(root / "config" / "settings.json", {})
     watches = read_json(root / "config" / "watches.json", [])
@@ -238,6 +246,10 @@ def run(root: Path, today: str | None = None, fetcher: Fetcher | None = None) ->
         delay_seconds=float(settings.get("delay_seconds", 3)),
     )
     products_dir = root / "data" / "products"
+    own_renderer = False
+    if renderer is None and settings.get("render", True) and render.available():
+        renderer = render.Renderer(settings.get("user_agent", "SrovnavacCen/1.0"))
+        own_renderer = True
     statuses = []
     for watch in watches:
         if watch["type"] not in ("category", "product"):
@@ -245,7 +257,7 @@ def run(root: Path, today: str | None = None, fetcher: Fetcher | None = None) ->
         status = {"watch": watch["id"], "url": watch["url"], "date": today}
         try:
             collector = collect_category if watch["type"] == "category" else collect_product
-            offers = collector(fetcher, watch)
+            offers = collector(fetcher, watch, renderer)
             for offer in offers:
                 record(products_dir, offer, watch["id"], today)
             status.update(ok=bool(offers), count=len(offers))
@@ -259,7 +271,17 @@ def run(root: Path, today: str | None = None, fetcher: Fetcher | None = None) ->
             status.update(ok=False, count=0, error=f"{type(exc).__name__}: {exc}"[:300])
             log.exception("%s: chyba", watch["url"])
         statuses.append(status)
+    if own_renderer:
+        renderer.close()
     return build(root, today, statuses, os.environ.get("GITHUB_REPOSITORY"))
+
+
+def site_url() -> str | None:
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo or "/" not in repo:
+        return None
+    owner, name = repo.split("/", 1)
+    return f"https://{owner.lower()}.github.io/{name}/"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -283,7 +305,10 @@ def main(argv: list[str] | None = None) -> int:
         new_alerts = run(args.root)
     log.info("nových upozornění: %d", len(new_alerts))
     if args.notify_out and new_alerts:
-        args.notify_out.write_text(notification_markdown(new_alerts, args.site_url), encoding="utf-8")
+        args.notify_out.write_text(notification_markdown(new_alerts, args.site_url or site_url()), encoding="utf-8")
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                out.write("alerts=true\n")
     return 0
 
 
