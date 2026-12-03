@@ -38,3 +38,13 @@ def test_rendered_product(renderer):
     assert offer.price == 19990
     assert offer.image == "https://img.mp.cz/s25-big.webp"
     assert offer.url == "https://www.mp.cz/telefony/samsung/galaxy-s25-256gb"
+
+
+def test_rendered_listing_whole_card_is_link(renderer):
+    offers = renderer.listing("https://www.mp.cz/telefony/samsung?quality=novy", html=fixture("rendered_listing_cardlinks.html"))
+    got = {o.name: (o.price, o.url) for o in offers}
+    assert got == {
+        "Samsung Galaxy S26 12GB/256GB Black": (18490, "https://www.mp.cz/samsung-galaxy-s26-12gb-256gb-black-p-291265"),
+        "Samsung Galaxy A16 4GB/128GB": (4490, "https://www.mp.cz/samsung-galaxy-a16-p-1"),
+        "Samsung Galaxy A26 6GB/128GB": (5990, "https://www.mp.cz/samsung-galaxy-a26-p-2"),
+    }
