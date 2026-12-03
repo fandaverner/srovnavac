@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-03T08:03:29+00:00",
+  "generated_at": "2026-12-03T08:15:04+00:00",
   "date": "2026-12-03",
-  "repo": null,
+  "repo": "fandaverner/srovnavac",
   "watches": [
     {
       "id": "w-datart-mobily",
@@ -20,6 +20,23 @@
       "created": "2026-12-03"
     }
   ],
-  "status": [],
+  "status": [
+    {
+      "watch": "w-datart-mobily",
+      "url": "https://www.datart.cz/mobilni-telefony.html",
+      "date": "2026-12-03",
+      "ok": false,
+      "count": 0,
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.datart.cz', port=443): Max retries exceeded with url: /mobilni-telefony.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.datart.cz', port=443) at 0x748921c84050>, 'Connection to www.datart.cz timed out. (connect timeout=30.0)'))"
+    },
+    {
+      "watch": "w-alza-mobily",
+      "url": "https://www.alza.cz/mobily/18843445.htm",
+      "date": "2026-12-03",
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.alza.cz/mobily/18843445.htm"
+    }
+  ],
   "products": []
 }
