@@ -5,13 +5,8 @@ from collector.run import run
 logging.basicConfig(level=logging.WARNING)
 C = {
  "sc-telefony": "https://www.softcom.cz/eshop/telefony_c332.html", "sc-notebooky": "https://www.softcom.cz/eshop/notebooky_c4533.html",
- "sc-tablety": "https://www.softcom.cz/eshop/tablety-ctecky-knih_c8733.html", "sc-hodinky": "https://www.softcom.cz/eshop/chytre-hodinky_c14783.html",
- "sc-konzole": "https://www.softcom.cz/eshop/herni-konzole_c1312.html",
- "fs-foto": "https://www.fotoskoda.cz/digitalni-fotoaparaty/", "fs-ff": "https://www.fotoskoda.cz/full-frame-fotoaparaty/",
- "mp-telefony": "https://www.mp.cz/telefony?quality=novy", "cf-notebooky": "https://www.comfor.cz/notebooky-notebooky",
- "is-mbp": "https://istyle.cz/collections/macbook-pro", "xz-switch2": "https://www.xzone.cz/nintendo-switch-2-switch-2-konzole",
- "k24-tablety": "https://www.k24.cz/category/8923/Tablety.html", "hura-mobily": "https://www.huramobil.cz/mobilni-telefony/",
- "imob-mobily": "https://www.imobily.eu/mobilni-telefony", "kav-kavovary": "https://www.kavovary.cz/59-kavovary-a-espressa",
+ "sc-tablety": "https://www.softcom.cz/eshop/tablety-ctecky-knih_c8733.html",
+ "kav-kavovary": "https://www.kavovary.cz/59-kavovary-a-espressa", "fs-foto": "https://www.fotoskoda.cz/digitalni-fotoaparaty/",
 }
 tmp = Path(tempfile.mkdtemp()); (tmp / "config").mkdir()
 shutil.copy("config/settings.json", tmp / "config/settings.json")
@@ -24,5 +19,5 @@ for p in idx["products"]:
 for s in idx["status"]:
     items = sorted(by.get(s["watch"], []), key=lambda p: p["price"])
     print("STATUS", s["watch"], s["ok"], s.get("count"), s.get("error", "")[:100])
-    for p in items[:3] + items[-1:]:
+    for p in items[:8]:
         print("     ", p["price"], "|", p["name"][:70], "|", bool(p.get("image")), "|", p["url"][:90])

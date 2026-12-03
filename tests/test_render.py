@@ -53,4 +53,4 @@ def test_rendered_listing_whole_card_is_link(renderer):
 def test_rendered_listing_price_formats(renderer):
     offers = renderer.listing("https://www.fotoskoda.cz/digitalni-fotoaparaty/", html=fixture("rendered_listing_formats.html"))
     got = {o.name: o.price for o in offers}
-    assert got == {"Canon EOS R6 Mark III tělo": 94490, "Samsung Galaxy S26 12GB/256GB Black": 19490, "Nikon Z5 II": 42990}
+    assert got == {"Canon EOS R6 Mark III tělo": 94490, "Samsung Galaxy S26 12GB/256GB Black": 19490, "Nikon Z5 II": 42990, "Nivona NIVO 7105": 24999}

@@ -48,6 +48,8 @@ function priceNodes(root) {
     const el = n.parentElement;
     if (!el || el.closest('script, style, noscript, header, footer, nav, [aria-hidden="true"]')) continue;
     const own = (el.textContent || '').slice(0, 160);
+    const near = el.parentElement ? (el.parentElement.textContent || '') : '';
+    if (/bez\s*DPH/i.test(own) || (near.length < 80 && /bez\s*DPH/i.test(near))) continue;
     if (BAD.test(own) || /[−-]\s*\d/.test(own.replace(m[0], '').slice(0, 3))) continue;
     if (struck(el) || !visible(el)) continue;
     const cs = getComputedStyle(el);
