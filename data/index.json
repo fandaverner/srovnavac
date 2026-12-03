@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-03T08:03:29+00:00",
+  "date": "2026-12-03",
+  "repo": null,
+  "watches": [
+    {
+      "id": "w-datart-mobily",
+      "type": "category",
+      "name": "Mobilní telefony – Datart",
+      "url": "https://www.datart.cz/mobilni-telefony.html",
+      "pages": 3,
+      "created": "2026-12-03"
+    },
+    {
+      "id": "w-alza-mobily",
+      "type": "category",
+      "name": "Mobilní telefony – Alza",
+      "url": "https://www.alza.cz/mobily/18843445.htm",
+      "pages": 3,
+      "created": "2026-12-03"
+    }
+  ],
+  "status": [],
+  "products": []
+}
