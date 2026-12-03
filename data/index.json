@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T08:15:04+00:00",
+  "generated_at": "2026-12-03T10:02:36+00:00",
   "date": "2026-12-03",
   "repo": "fandaverner/srovnavac",
   "watches": [
@@ -27,7 +27,7 @@
       "date": "2026-12-03",
       "ok": false,
       "count": 0,
-      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.datart.cz', port=443): Max retries exceeded with url: /mobilni-telefony.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.datart.cz', port=443) at 0x748921c84050>, 'Connection to www.datart.cz timed out. (connect timeout=30.0)'))"
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.datart.cz', port=443): Max retries exceeded with url: /mobilni-telefony.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.datart.cz', port=443) at 0x7b0fc2a1fd10>, 'Connection to www.datart.cz timed out. (connect timeout=30.0)'))"
     },
     {
       "watch": "w-alza-mobily",
