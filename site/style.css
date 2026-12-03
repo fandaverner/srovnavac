@@ -152,6 +152,12 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1
 .filters { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
 .filters input { flex: 2 1 220px; width: auto; }
 .filters select { flex: 1 1 160px; width: auto; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.check input { width: auto; margin: 0; }
+.cmp { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.cmp.best { color: var(--accent); font-weight: 600; }
+.cmp-head { margin: 14px 0 6px; font-size: 15px; }
+tr.current td { background: var(--accent-soft); }
 .chips { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
 .chip {
   flex: none; display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px;
