@@ -90,9 +90,12 @@ Ověřeno 3. 12. 2026 přímo na GitHub Actions:
 | --- | --- | --- |
 | Mobil Pohotovost (mp.cz) | ✅ | ceny doplňuje JavaScript, vykresluje se v prohlížeči; `?quality=novy` = jen nové kusy |
 | iStyle (istyle.cz) | ✅ | jen Apple, cena „od“ za základní variantu |
+| Comfor (comfor.cz) | ✅ | telefony, tablety, hodinky, notebooky, sluchátka, monitory |
+| Xzone (xzone.cz) | ✅ | konzole a hry (výpis PS5 konzolí zatím ceny nenačte) |
 | Datart, Alza | ❌ blokují | fungují ze sběru na vlastním počítači |
 | Heureka, Allegro/CZC, Smarty, Planeo, TS Bohemia, Electroworld, Mall | ❌ blokují | |
-| Kasa, Euronics | ⚠️ | odpoví, ale ceny se v prohlížeči nenačtou |
+| Kasa, Euronics, 4home | ⚠️ | odpoví, ale ceny se v prohlížeči nenačtou |
+| Notino, Decathlon, Sportisimo, Rohlík, Lékárna.cz, Pilulka, Mountfield, BScom | ❌ blokují | ochrana proti robotům (Cloudflare) |
 
 Když běžné stažení stránky projde, ale nejsou v ní ceny, sběrač ji automaticky
 vykreslí v prohlížeči (Playwright) a ceny najde podle karet produktů: blok

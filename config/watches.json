@@ -54,5 +54,149 @@
     "url": "https://istyle.cz/collections/iphone",
     "pages": 1,
     "created": "2026-12-03"
+  },
+  {
+    "id": "w-mp-notebooky",
+    "type": "category",
+    "name": "Notebooky a PC – Mobil Pohotovost",
+    "url": "https://www.mp.cz/notebooky-a-pc?quality=novy",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-mp-tablety",
+    "type": "category",
+    "name": "Tablety – Mobil Pohotovost",
+    "url": "https://www.mp.cz/tablety?quality=novy",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-mp-hodinky",
+    "type": "category",
+    "name": "Chytré hodinky – Mobil Pohotovost",
+    "url": "https://www.mp.cz/smart-watch?quality=novy",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-mp-audio",
+    "type": "category",
+    "name": "Audio, foto, video – Mobil Pohotovost",
+    "url": "https://www.mp.cz/audio-foto-video?quality=novy",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-mp-gaming",
+    "type": "category",
+    "name": "Gaming – Mobil Pohotovost",
+    "url": "https://www.mp.cz/gaming?quality=novy",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-mp-tv",
+    "type": "category",
+    "name": "Televize Xiaomi – Mobil Pohotovost",
+    "url": "https://www.mp.cz/xiaomi-televize?quality=novy",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-istyle-mba",
+    "type": "category",
+    "name": "MacBook Air – iStyle",
+    "url": "https://istyle.cz/collections/macbook-air",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-istyle-mbp",
+    "type": "category",
+    "name": "MacBook Pro – iStyle",
+    "url": "https://istyle.cz/collections/macbook-pro",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-istyle-ipad-air",
+    "type": "category",
+    "name": "iPad Air – iStyle",
+    "url": "https://istyle.cz/collections/ipad-air",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-istyle-airpods",
+    "type": "category",
+    "name": "AirPods – iStyle",
+    "url": "https://istyle.cz/collections/airpods",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-comfor-telefony",
+    "type": "category",
+    "name": "Chytré telefony – Comfor",
+    "url": "https://www.comfor.cz/telefony-tablety-a-hodinky-chytre-telefony-2",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-comfor-tablety",
+    "type": "category",
+    "name": "Tablety – Comfor",
+    "url": "https://www.comfor.cz/telefony-tablety-a-hodinky-tablety",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-comfor-hodinky",
+    "type": "category",
+    "name": "Chytré hodinky – Comfor",
+    "url": "https://www.comfor.cz/telefony-tablety-a-hodinky-chytre-hodinky-a-doplnky",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-comfor-notebooky",
+    "type": "category",
+    "name": "Notebooky – Comfor",
+    "url": "https://www.comfor.cz/notebooky-notebooky",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-comfor-herni-nb",
+    "type": "category",
+    "name": "Herní notebooky – Comfor",
+    "url": "https://www.comfor.cz/notebooky-herni-notebooky",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-comfor-sluchatka",
+    "type": "category",
+    "name": "Bezdrátová sluchátka – Comfor",
+    "url": "https://www.comfor.cz/sluchatka-sluchatka-bezdratova",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-comfor-monitory",
+    "type": "category",
+    "name": "Monitory – Comfor",
+    "url": "https://www.comfor.cz/pc-doplnky-monitory",
+    "pages": 2,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-xzone-switch2",
+    "type": "category",
+    "name": "Nintendo Switch 2 – Xzone",
+    "url": "https://www.xzone.cz/nintendo-switch-2-switch-2-konzole",
+    "pages": 2,
+    "created": "2026-12-03"
   }
 ]
