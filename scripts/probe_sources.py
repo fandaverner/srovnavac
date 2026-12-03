@@ -1,48 +1,47 @@
-"""Diagnostika: které zdroje jsou dostupné ze serverů GitHub Actions."""
-import sys, time
+"""Diagnostika 2: struktura stránek dostupných zdrojů."""
+import json, re, sys, time
 sys.path.insert(0, ".")
 import requests
-from collector.extract import extract_listing, extract_product
+from bs4 import BeautifulSoup
+from collector.extract import extract_listing, extract_product, _json_ld_nodes, _types
 from collector.robots import RobotsRules
 
 UA = "Mozilla/5.0 (compatible; SrovnavacCen/1.0; +https://github.com/fandaverner/srovnavac)"
 URLS = [
-    "https://www.datart.cz/mobilni-telefony.html",
-    "https://www.alza.cz/mobily/18843445.htm",
-    "https://www.mp.cz/mobilni-telefony",
-    "https://www.smarty.cz/mobilni-telefony",
-    "https://www.tsbohemia.cz/",
-    "https://www.planeo.cz/",
-    "https://www.okay.cz/",
-    "https://www.electroworld.cz/",
-    "https://www.kasa.cz/",
-    "https://www.istyle.cz/",
-    "https://allegro.cz/",
-    "https://www.heureka.cz/",
-    "https://mobilni-telefony.heureka.cz/",
-    "https://www.zbozi.cz/",
-    "https://www.mironet.cz/",
-    "https://www.euronics.cz/",
-    "https://www.sunnysoft.cz/",
+    "https://www.zbozi.cz/telefony-navigace/mobilni-telefony/",
+    "https://www.zbozi.cz/vyrobek/apple-iphone-16-128gb/",
+    "https://www.kasa.cz/mobilni-telefony/",
+    "https://www.euronics.cz/mobilni-telefony",
+    "https://www.sunnysoft.cz/mobilni-telefony/",
+    "https://istyle.cz/iphone.html",
     "https://www.megapixel.cz/",
-    "https://www.o2.cz/",
-    "https://www.tmobile.cz/",
-    "https://www.mall.cz/",
-    "https://www.ikea.com/cz/cs/",
 ]
 s = requests.Session(); s.headers.update({"User-Agent": UA, "Accept-Language": "cs-CZ,cs;q=0.9"})
 for url in URLS:
-    t = time.time()
+    print("=" * 30, url)
     try:
-        r = s.get(url, timeout=20)
-        body = r.text
-        n = len(extract_listing(body, r.url))
-        p = extract_product(body, r.url)
-        print(f"PROBE {r.status_code} {time.time()-t:5.1f}s len={len(body):8d} listing={n:3d} product={'Y' if p else '-'} final={r.url} | {url}")
-        host = r.url.split('/')[0] + '//' + r.url.split('/')[2]
-        rb = s.get(host + '/robots.txt', timeout=20)
-        if rb.status_code == 200:
-            print(f"ROBOTS {r.url} allowed={RobotsRules(rb.text, UA).allowed(r.url)}")
+        r = s.get(url, timeout=25)
     except Exception as e:
-        print(f"PROBE ERR {time.time()-t:5.1f}s {type(e).__name__} | {url}")
-    time.sleep(1)
+        print("ERR", e); continue
+    body = r.text
+    soup = BeautifulSoup(body, "html.parser")
+    print("status", r.status_code, "final", r.url, "len", len(body), "title", (soup.title.get_text() if soup.title else "")[:80])
+    print("ld types", [sorted(_types(n)) for n in _json_ld_nodes(soup)][:12])
+    offers = extract_listing(body, r.url)
+    print("listing", len(offers), [(o.name[:50], o.price, bool(o.image)) for o in offers[:4]])
+    p = extract_product(body, r.url)
+    print("product", p and (p.name[:60], p.price, p.image))
+    nxt = soup.find("link", rel="next") or soup.find("a", rel="next")
+    print("next", nxt and nxt.get("href"))
+    for sc in soup.find_all("script"):
+        t = sc.string or ""
+        if len(t) > 2000 and ("price" in t.lower() or "cena" in t.lower()):
+            print("bigscript", sc.get("id"), sc.get("type"), len(t), t[:300].replace("\n", " "))
+    links = [a["href"] for a in soup.find_all("a", href=True) if "/vyrobek/" in a["href"]]
+    print("vyrobek links", len(links), links[:3])
+    for m in list(re.finditer(r"\d[\d\s ]{2,}\s?Kč", body))[:3]:
+        print("ctx:", re.sub(r"\s+", " ", body[max(0, m.start()-400):m.end()+50]))
+    rb = s.get(r.url.split('/')[0] + '//' + r.url.split('/')[2] + '/robots.txt', timeout=20)
+    if rb.status_code == 200:
+        print("robots allowed", RobotsRules(rb.text, UA).allowed(r.url))
+    time.sleep(2)
