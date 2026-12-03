@@ -78,6 +78,8 @@ main { padding-top: 20px; padding-bottom: 64px; }
 .section-head p { margin: 0 0 16px; max-width: 72ch; }
 .banner { background: var(--warn-bg); color: var(--warn-text); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
 .banner ul { margin: 4px 0 0; padding-left: 18px; }
+.banner p { margin: 6px 0 0; }
+.banner a { color: inherit; }
 
 /* karty produktů */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }

@@ -86,7 +86,11 @@ function renderStatus() {
   const names = Object.fromEntries((state.index.watches || []).map((w) => [w.id, w.name]));
   banner.append(
     el("b", {}, `Při posledním sběru se nepodařilo načíst ${failed.length} ${failed.length === 1 ? "zdroj" : "zdroje"}:`),
-    el("ul", {}, failed.map((s) => el("li", {}, `${names[s.watch] || s.url}: ${s.error}`)))
+    el("ul", {}, failed.map((s) => el("li", {}, `${names[s.watch] || s.url}: ${s.error}`))),
+    state.index.runner === "github-hosted"
+      ? el("p", {}, "Velké obchody blokují servery GitHubu. Nastav sběr na vlastním počítači podle ",
+          el("a", { href: `https://github.com/${repoSlug()}#sb%C4%9Br-z-vlastn%C3%ADho-po%C4%8D%C3%ADta%C4%8De`, target: "_blank", rel: "noopener" }, "návodu"), ".")
+      : null
   );
 }
 

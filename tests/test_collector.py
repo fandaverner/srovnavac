@@ -271,3 +271,19 @@ def test_end_to_end_run(tmp_path):
     # stejná sleva podruhé neupozorní
     again = build(root, "2026-12-03", index["status"], None)
     assert again == []
+
+
+def test_main_writes_notification_and_github_output(tmp_path, monkeypatch):
+    from collector import run as run_mod
+
+    root = make_root(tmp_path, [{"id": "w-s25", "type": "model", "name": "S25", "keywords": "galaxy s25"}])
+    fake_alert = {"name": "Galaxy S25", "url": "https://a.cz/x", "price": 19990, "drop_pct": 12.0,
+                  "shop": "a.cz", "reason": "Test.", "image": None}
+    monkeypatch.setattr(run_mod, "run", lambda r: [fake_alert])
+    monkeypatch.setenv("GITHUB_REPOSITORY", "FandaVerner/srovnavac")
+    out = tmp_path / "gh_output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    run_mod.main(["--root", str(root), "--notify-out", str(tmp_path / "alerts.md")])
+    text = (tmp_path / "alerts.md").read_text(encoding="utf-8")
+    assert "Galaxy S25" in text and "https://fandaverner.github.io/srovnavac/" in text
+    assert out.read_text() == "alerts=true\n"
