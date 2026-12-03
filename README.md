@@ -1,3 +1,108 @@
-# srovnavac
+# Hlídač cen
 
-Hlídač cen elektroniky a spotřebního zboží.
+Webová stránka, která každý den sleduje ceny elektroniky a spotřebního zboží
+v českých e-shopech, ukazuje historii cen a upozorní na **neobvyklé slevy**
+(i s obrázkem produktu).
+
+Běží zdarma na GitHubu: sběr dat obstarává GitHub Actions, web je na GitHub Pages
+a data se ukládají přímo do repozitáře jako JSON.
+
+## Co umí
+
+* **Sledování tří druhů**
+  * **Kategorie**: odkaz na výpis kategorie (např. `https://www.datart.cz/mobilni-telefony.html`).
+    Sbírají se produkty z prvních N stránek.
+  * **Konkrétní produkt**: odkaz na stránku produktu v libovolném e-shopu, který uvádí cenu
+    ve strukturovaných datech schema.org (Datart, Alza a většina dalších).
+  * **Model**: klíčová slova, např. `galaxy s25 256gb`, volitelně slova k vyloučení (`fe kryt`)
+    a maximální cena. Model se hledá ve všech sledovaných kategoriích a produktech, takže
+    když sledujete „Mobilní telefony“ na Datartu i Alze, vidíte cenu modelu v obou obchodech.
+* **Detekce neobvyklých slev**: viz níže.
+* **Historie cen**: graf pro každý produkt a pro celé sledování (6 nejlevnějších nabídek).
+* **Upozornění e-mailem**: když se najde neobvyklá sleva, workflow založí issue
+  „Neobvyklé slevy …“ a GitHub vám pošle e-mail (stačí mít zapnuté sledování repozitáře).
+
+## Jak se pozná neobvyklá sleva
+
+Hlídač nevěří „původní ceně“, kterou ukazuje obchod (ta bývá nafouknutá). Porovnává
+s vlastní historií, kterou si sám nasbíral:
+
+1. **Základ** je medián ceny za posledních 30 dní.
+2. **Pokles** je to, o kolik % je dnešní cena pod základem.
+3. **Volatilita** je robustní odchylka (MAD) ceny za 90 dní. Produkt, jehož cena běžně
+   skáče o ±10 %, potřebuje větší pokles než produkt se stabilní cenou.
+4. Sleva je neobvyklá, když **pokles ≥ max(minimum %, 3 × volatilita)** a cena je zároveň
+   **nejnižší za 30 dní**, takže „sleva“ po předchozím zdražení se nepočítá.
+
+Výchozí prahy (`config/settings.json`):
+
+| Typ sledování | Minimální pokles | Volatilita |
+| --- | --- | --- |
+| Kategorie | 15 % | ano (3×) |
+| Produkt, model | 5 % | ne: hlásí každé zlevnění od 5 % |
+
+U každého sledování lze práh přepsat (`min_drop_pct`). Dokud má produkt méně než
+5 dní historie, porovnává se jen s předchozím měřením a výsledek je označen
+„krátká historie“.
+
+## Přidání sledování
+
+Na webu v záložce **Sledování** vyplňte formulář. Otevře se GitHub s předvyplněným
+issue; po kliknutí na **Create** ho workflow `watch-issue.yml` zpracuje: upraví
+`config/watches.json`, issue zavře a hned spustí sběr cen. Zpracují se jen issue
+od vlastníka nebo spolupracovníků repozitáře, takže cizí lidé vám sledování měnit nemohou.
+
+Sledování jde upravit i ručně v `config/watches.json`:
+
+```json
+[
+  { "id": "w-datart-mobily", "type": "category", "name": "Mobily – Datart",
+    "url": "https://www.datart.cz/mobilni-telefony.html", "pages": 3 },
+  { "id": "w-s25", "type": "model", "name": "Galaxy S25 256 GB",
+    "keywords": "galaxy s25 256gb", "exclude": "fe", "max_price": 23000 },
+  { "id": "w-pixel", "type": "product", "name": "Pixel 10",
+    "url": "https://www.alza.cz/…-d123456.htm", "min_drop_pct": 3 }
+]
+```
+
+## Zprovoznění (jednou)
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+2. **Actions → Denní sběr cen → Run workflow** spustí první sběr hned
+   (jinak se spustí sám každé ráno v 5:17).
+3. Web poběží na `https://<uživatel>.github.io/srovnavac/`.
+
+## Ohleduplnost k e-shopům
+
+* Sběrač **respektuje `robots.txt`** (i se zástupnými znaky). Proto se nestahují výsledky
+  vyhledávání, které Alza i Datart robotům zakazují, ale kategorie a produkty ano.
+* Mezi požadavky na stejný obchod čeká 4–6 s a stahuje jen jednou denně.
+* Představuje se vlastním user-agentem s odkazem na tento repozitář.
+* Ceny bere ze strukturovaných dat (schema.org JSON-LD), která obchody publikují právě
+  pro vyhledávače a srovnávače. Pro Alzu a Datart jsou navíc záložní parsery výpisů.
+
+Pokud by obchod začal požadavky z GitHub Actions blokovat (uvidíte to v žlutém pruhu
+na webu), jde sběr pouštět i z vlastního počítače, viz níže.
+
+## Lokální spuštění
+
+```bash
+pip install -r requirements.txt
+python -m collector.run            # stáhne ceny a přepočítá data
+python -m pytest                   # testy
+# náhled webu
+mkdir -p _site && cp -r site/. _site/ && cp -r data _site/data && python -m http.server -d _site
+```
+
+## Struktura
+
+```
+collector/        sběr cen (fetch, robots.txt, extrakce, detekce anomálií)
+scripts/          zpracování issue s požadavkem na sledování
+config/           sledování a nastavení
+data/index.json   aktuální přehled pro web
+data/alerts.json  historie upozornění
+data/products/    historie cen jednotlivých produktů
+site/             statický web (HTML + JS, Chart.js)
+.github/workflows denní sběr, nasazení webu, zpracování sledování, testy
+```

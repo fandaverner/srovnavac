@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hlídač cen</title>
+  <meta name="description" content="Denní sledování cen elektroniky a spotřebního zboží s upozorněním na neobvyklé slevy.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M8 20l6-6 4 4 6-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 20l6-6 4 4 6-8" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h1>Hlídač cen</h1>
+      </div>
+      <p id="updated" class="muted small"></p>
+    </div>
+    <nav class="wrap tabs" role="tablist">
+      <button role="tab" data-tab="deals" aria-selected="true">Neobvyklé slevy <span class="count" id="deals-count"></span></button>
+      <button role="tab" data-tab="watches" aria-selected="false">Sledování <span class="count" id="watches-count"></span></button>
+      <button role="tab" data-tab="products" aria-selected="false">Všechny produkty <span class="count" id="products-count"></span></button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div id="status-banner" class="banner" hidden></div>
+
+    <!-- ===================== SLEVY ===================== -->
+    <section id="tab-deals" class="tab" role="tabpanel">
+      <div class="section-head">
+        <h2>Dnešní neobvyklé slevy</h2>
+        <p class="muted">Ceny porovnáváme s vlastní historií za posledních 30 dní, ne s „původní cenou“ obchodu. U kategorií se hlásí jen poklesy, které jsou na daný produkt opravdu nezvyklé; u konkrétních produktů a modelů každé zlevnění od 5 %.</p>
+      </div>
+      <div id="deals-today" class="cards"></div>
+      <h2 class="mt">Posledních 30 dní</h2>
+      <div id="deals-history" class="list"></div>
+    </section>
+
+    <!-- ===================== SLEDOVÁNÍ ===================== -->
+    <section id="tab-watches" class="tab" role="tabpanel" hidden>
+      <div class="grid-2">
+        <form id="watch-form" class="panel" autocomplete="off">
+          <h2>Přidat sledování</h2>
+          <fieldset class="seg" id="type-seg">
+            <legend class="sr-only">Co chcete sledovat</legend>
+            <label><input type="radio" name="type" value="model" checked><span>Model</span></label>
+            <label><input type="radio" name="type" value="product"><span>Konkrétní produkt</span></label>
+            <label><input type="radio" name="type" value="category"><span>Kategorie</span></label>
+          </fieldset>
+
+          <p class="hint" data-for="model">Napište model, např. <code>galaxy s25 256gb</code>. Hledá se ve všech sledovaných kategoriích a produktech, takže když sledujete „Mobilní telefony“ na Datartu a Alze, uvidíte cenu modelu v obou obchodech.</p>
+          <p class="hint" data-for="product" hidden>Vložte odkaz na stránku produktu v libovolném e-shopu, který uvádí cenu ve strukturovaných datech (Datart, Alza a většina dalších).</p>
+          <p class="hint" data-for="category" hidden>Vložte odkaz na výpis kategorie, např. <code>https://www.datart.cz/mobilni-telefony.html</code>. Výsledky vyhledávání obchody robotům zakazují, kategorie ne.</p>
+
+          <label class="field" data-for="model">Klíčová slova (všechna musí být v názvu)
+            <input name="keywords" placeholder="galaxy s25 256gb">
+          </label>
+          <div id="model-preview" class="preview small" data-for="model"></div>
+          <label class="field" data-for="model">Vyloučit slova
+            <input name="exclude" placeholder="fe kryt sklo">
+          </label>
+          <label class="field" data-for="product category" hidden>Odkaz (URL)
+            <input name="url" type="url" placeholder="https://www.datart.cz/…">
+          </label>
+          <div class="row">
+            <label class="field" data-for="category" hidden>Počet stránek
+              <input name="pages" type="number" min="1" max="10" value="3">
+            </label>
+            <label class="field" data-for="model category">Max. cena (Kč)
+              <input name="max_price" type="number" min="0" step="100" placeholder="nepovinné">
+            </label>
+            <label class="field">Hlásit od poklesu (%)
+              <input name="min_drop_pct" type="number" min="1" max="90" placeholder="výchozí">
+            </label>
+          </div>
+          <label class="field">Název (nepovinný)
+            <input name="name" placeholder="Můj nový telefon">
+          </label>
+          <button type="submit" class="btn primary">Přidat sledování</button>
+          <p class="muted small">Otevře se GitHub s připraveným požadavkem, stačí kliknout na <b>Create</b>. Sledování se uloží a první ceny se stáhnou do pár minut.</p>
+        </form>
+
+        <div>
+          <h2>Co sleduji</h2>
+          <div id="watch-list" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRODUKTY ===================== -->
+    <section id="tab-products" class="tab" role="tabpanel" hidden>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Hledat v produktech…" aria-label="Hledat">
+        <select id="f-watch" aria-label="Sledování"><option value="">Všechna sledování</option></select>
+        <select id="f-sort" aria-label="Řazení">
+          <option value="vs_median">Nejvíc pod běžnou cenou</option>
+          <option value="change">Největší dnešní změna</option>
+          <option value="price_asc">Nejlevnější</option>
+          <option value="price_desc">Nejdražší</option>
+          <option value="name">Podle názvu</option>
+        </select>
+      </div>
+      <div id="product-grid" class="cards"></div>
+      <button id="more" class="btn" hidden>Zobrazit další</button>
+    </section>
+  </main>
+
+  <dialog id="detail">
+    <div class="dlg-head">
+      <h3 id="d-title"></h3>
+      <button class="icon-btn" id="d-close" aria-label="Zavřít">✕</button>
+    </div>
+    <div id="d-meta" class="d-meta"></div>
+    <div class="chart-box"><canvas id="d-chart"></canvas></div>
+    <div id="d-table" class="small"></div>
+  </dialog>
+
+  <template id="empty-tpl">
+    <div class="empty">
+      <p><b>Zatím tu nic není.</b></p>
+      <p class="muted">Data se sbírají jednou denně. Po prvním běhu se tu objeví produkty, a jakmile bude mít hlídač pár dní historie, začne hlásit neobvyklé slevy.</p>
+    </div>
+  </template>
+</body>
+</html>

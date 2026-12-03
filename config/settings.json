@@ -1,0 +1,9 @@
+{
+  "user_agent": "Mozilla/5.0 (compatible; SrovnavacCen/1.0; +https://github.com/fandaverner/srovnavac)",
+  "delay_seconds": 4,
+  "rules": {
+    "category": { "min_drop_pct": 15, "sigma_k": 3, "min_history": 5 },
+    "product": { "min_drop_pct": 5, "sigma_k": 0, "min_history": 3 },
+    "model": { "min_drop_pct": 5, "sigma_k": 0, "min_history": 3 }
+  }
+}
