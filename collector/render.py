@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import logging
 import os
+from urllib.parse import urljoin
 
 from .extract import Offer, canonical_url, extract_listing, extract_product, parse_price, shop_of
 
@@ -64,30 +65,47 @@ function imgSrc(img) {
 
 _JS_LISTING = _JS_COMMON + r"""
 (() => {
-  const cards = new Map();
+  const okHref = (a) => {
+    const h = (a && a.getAttribute('href')) || '';
+    return h && !h.startsWith('#') && !h.startsWith('javascript') && !/kosik|cart|login|wishlist|porovn|vykup/i.test(h);
+  };
+  const outerLink = (el) => { const a = el.closest('a[href]'); return a && okHref(a) ? a : null; };
+  const innerLinks = (box) => [...box.querySelectorAll('a[href]')].filter(okHref);
+  const found = [];
   for (const p of priceNodes(document.body)) {
     let box = p.el;
-    for (let i = 0; i < 9 && box; i++) {
+    for (let i = 0; i < 10 && box; i++) {
       box = box.parentElement;
       if (!box || box === document.body) { box = null; break; }
-      if (box.querySelector('img') && box.querySelector('a[href]')) break;
+      if (box.querySelector('img') && (outerLink(box) || innerLinks(box).length)) break;
     }
     if (!box || (box.innerText || '').length > 1500) continue;
-    const links = [...box.querySelectorAll('a[href]')].filter(a => {
-      const h = a.getAttribute('href') || '';
-      return h && !h.startsWith('#') && !h.startsWith('javascript') && !/kosik|cart|login|wishlist|porovn/i.test(h);
-    });
-    if (!links.length) continue;
-    const main = links.find(a => (a.innerText || '').trim().length > 8) || links[0];
-    const url = main.href;
-    const img = box.querySelector('img');
-    const heading = box.querySelector('h2, h3, h4, [class*="name" i], [class*="title" i]');
-    const name = (main.getAttribute('title') || (heading && heading.innerText) || main.innerText || (img && img.alt) || '').trim();
-    const prev = cards.get(url);
-    const cand = { url, name, price: p.text, weight: p.weight, image: imgSrc(img) };
-    if (!prev || cand.weight > prev.weight) cards.set(url, prev && !cand.name ? { ...cand, name: prev.name } : cand);
+    const outer = outerLink(box);
+    const inner = innerLinks(box);
+    const main = outer || inner.find(a => a.querySelector('img')) || inner.find(a => (a.innerText || '').trim().length > 8) || inner[0];
+    found.push({ box, main, p });
   }
-  return [...cards.values()].filter(c => c.name.length > 3);
+  // odkaz sdílený mnoha kartami (např. „výkup“, „splátky“) není odkaz na produkt
+  const uses = new Map();
+  for (const f of found) {
+    const set = uses.get(f.main.href) || new Set(); set.add(f.box); uses.set(f.main.href, set);
+  }
+  const cards = new Map();
+  for (const { box, main, p } of found) {
+    if (uses.get(main.href).size >= 3) continue;
+    const img = box.querySelector('img');
+    const heading = box.querySelector('h2, h3, h4, [class*="title" i], [class*="name" i]');
+    const linkText = main.contains(box) ? '' : [...box.querySelectorAll('a[href]')]
+      .filter(a => a.href === main.href).map(a => (a.innerText || '').trim())
+      .sort((a, b) => b.length - a.length)[0] || '';
+    const name = ((heading && heading.innerText) || main.getAttribute('title') || (img && img.alt) || linkText || '').trim();
+    const cand = { url: main.href, href: main.getAttribute('href'), name, price: p.text, weight: p.weight, image: imgSrc(img) };
+    const prev = cards.get(cand.url);
+    if (!prev || cand.weight > prev.weight || (cand.weight === prev.weight && parseFloat(cand.price.replace(/\D/g, '')) < parseFloat(prev.price.replace(/\D/g, '')))) {
+      cards.set(cand.url, prev && !cand.name ? { ...cand, name: prev.name } : cand);
+    }
+  }
+  return [...cards.values()].filter(c => c.name.length > 3 && c.name.length < 250);
 })()
 """
 
@@ -191,7 +209,7 @@ class Renderer:
                 continue
             offer = Offer(
                 name=" ".join(item["name"].split())[:200],
-                url=canonical_url(item["url"]),
+                url=canonical_url(urljoin(url, item.get("href") or item["url"])),
                 price=price,
                 image=item.get("image"),
                 shop=shop_of(url),
