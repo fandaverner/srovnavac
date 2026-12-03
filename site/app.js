@@ -330,6 +330,75 @@ function fillSelect(sel, allLabel, entries) {
   sel.value = entries.some(([v]) => v === current) ? current : "";
 }
 
+
+/* ------------------------------------------------------------ stejný model v různých obchodech */
+
+/* 5G zůstává v klíči: „Redmi Note 17“ a „Redmi Note 17 5G“ jsou jiné telefony.
+ * Klíč modelu = značka + druh + slova názvu před první kapacitou („…S26 Ultra 12GB/256GB Black“
+ * → „galaxy s26 ultra“). Kapacita (největší GB/TB) se porovnává zvlášť: když ji obchod
+ * neuvádí (iStyle „iPhone 17 Pro“), sedí na všechny varianty. Barvy za kapacitou se ignorují. */
+const MODEL_DROP = new Set([
+  "4g", "lte", "nfc", "dual", "sim", "ds", "mobilni", "telefon", "chytry", "chytre", "smartphone",
+  "sluchatka", "bezdratova", "reproduktor", "kavovar", "poloautomaticky", "automaticky", "konzole", "herni",
+  "notebook", "tablet", "hodinky", "fotoaparat", "monitor", "televize", "novy", "nova", "nove",
+]);
+const COLORS = /^(cern\w*|bil\w*|modr\w*|sed\w*|stribrn\w*|zlat\w*|zelen\w*|fialov\w*|ruzov\w*|cerven\w*|oranzov\w*|zlut\w*|black|white|blue|gr[ae]y|silver|gold|green|purple|violet|pink|red|orange|yellow|graphite|midnight|starlight|titan\w*|cobalt|lavender|mint|navy|cream|beige)$/;
+
+function modelInfo(p) {
+  if (p.model !== undefined) return p.model;
+  const brand = brandOf(p);
+  const text = p.name.replace(/\+/g, " plus ").replace(/'/g, "");
+  const toks = normalize(text).split(" ").filter(Boolean);
+  let storage = null, head = [], cut = false;
+  for (const t of toks) {
+    const m = t.match(/^(\d+(?:\.\d+)?)(gb|tb)$/);
+    if (m) {
+      const gb = +m[1] * (m[2] === "tb" ? 1024 : 1);
+      if (gb >= 32 && (storage == null || gb > storage)) storage = gb; // menší čísla jsou RAM
+      cut = true;
+      continue;
+    }
+    if (cut || COLORS.test(t)) { cut = true; continue; }
+    if (BRANDS[t] && BRANDS[t] === brand && !/^(iphone|ipad|macbook|airpods|imac|galaxy|redmi|poco|pixel|playstation|xbox|thinkpad|ideapad|legion|rog|zenbook|vivobook|omen|ultragear|thinkvision|predator)$/.test(t)) continue;
+    if (MODEL_DROP.has(t) || /^(19|20)\d\d$/.test(t)) continue;
+    head.push(t);
+  }
+  const ok = brand !== OTHER && (head.length >= 2 || head.some((t) => /\d/.test(t))) && kindOf(p) !== ACCESSORY;
+  return (p.model = ok ? { key: `${brand}|${kindOf(p)}|${head.join(" ")}`, storage } : null);
+}
+
+let modelGroups = null;
+function sameModel(p) {
+  const m = modelInfo(p);
+  if (!m) return [p];
+  if (!modelGroups) {
+    modelGroups = new Map();
+    for (const x of state.index.products) {
+      const mi = modelInfo(x);
+      if (!mi || x.stale) continue;
+      if (!modelGroups.has(mi.key)) modelGroups.set(mi.key, []);
+      modelGroups.get(mi.key).push(x);
+    }
+  }
+  const all = modelGroups.get(m.key) || [p];
+  const res = all.filter((x) => x === p || m.storage == null || modelInfo(x).storage == null || modelInfo(x).storage === m.storage);
+  if (!res.includes(p)) res.push(p);
+  // stejná nabídka ve dvou sledovaných kategoriích obchodu se ukáže jen jednou
+  const seen = new Set();
+  return res.sort((a, b) => (a === p ? -1 : b === p ? 1 : 0)).filter((x) => {
+    const k = `${x.shop}|${x.name}|${x.price}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  }).sort((a, b) => a.price - b.price);
+}
+
+function offersSummary(p) {
+  const offers = sameModel(p);
+  const shops = new Set(offers.map((o) => o.shop));
+  return { offers, shops: shops.size, cheapest: offers[0] };
+}
+
 /* ------------------------------------------------------------ produkty */
 
 function renderFilters() {
@@ -352,6 +421,13 @@ function renderKindChips() {
         k || "Vše", el("span", { class: "count" }, n))));
 }
 
+function compareLine(p) {
+  const { offers, shops, cheapest } = offersSummary(p);
+  if (shops < 2) return offers.length > 1 ? el("div", { class: "cmp" }, `${offers.length} varianty/barvy, od ${fmtCzk(cheapest.price)}`) : null;
+  return el("div", { class: "cmp" + (cheapest.price >= p.price ? " best" : "") },
+    cheapest.price >= p.price ? `Nejlevněji z ${shops} obchodů` : `V ${shops} obchodech, od ${fmtCzk(cheapest.price)} (${cheapest.shop})`);
+}
+
 function productCard(p) {
   const chg = p.change_pct || 0;
   return el("button", { class: "card" + (p.anomaly ? " deal" : ""), type: "button", onclick: () => openProduct(p.id) },
@@ -363,6 +439,7 @@ function productCard(p) {
         chg ? el("span", { class: "small " + (chg < 0 ? "chg-down" : "chg-up") }, "  ", fmtPct(chg)) : null),
       el("div", { class: "reason" },
         p.days > 1 ? `Běžně ${fmtCzk(p.median30)} · min ${fmtCzk(p.min_price)}` : "První měření"),
+      compareLine(p),
       p.is_all_time_low ? el("div", {}, el("span", { class: "badge deal" }, "Nejnižší cena")) : null)
   );
 }
@@ -381,6 +458,18 @@ function renderProducts() {
   const brand = brandSel.value;
   renderKindChips();
   let items = ofKind.filter((p) => !brand || brandOf(p) === brand);
+  if ($("#f-merge").checked) {
+    // ze stejného modelu (a kapacity) ukázat jen nejlevnější nabídku
+    const seen = new Set();
+    items = items.slice().sort((a, b) => a.price - b.price).filter((p) => {
+      const m = modelInfo(p);
+      if (!m || p.stale) return true;
+      const k = `${m.key}|${m.storage ?? ""}`;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  }
   const by = {
     vs_median: (a, b) => a.vs_median30_pct - b.vs_median30_pct,
     change: (a, b) => a.change_pct - b.change_pct,
@@ -446,8 +535,38 @@ async function openProduct(id) {
     stat("Maximum", fmtCzk(Math.max(...data.history.map((h) => h[1])))),
     el("a", { class: "btn primary", href: data.url, target: "_blank", rel: "noopener" }, `Do obchodu (${data.shop})`)
   );
-  $("#d-table").replaceChildren(p?.anomaly ? el("p", { class: "reason" }, p.anomaly.reason) : "");
-  dlg.showModal();
+  const offers = p ? sameModel(p) : [];
+  const others = offers.filter((o) => o.id !== id);
+  $("#d-table").replaceChildren(
+    p?.anomaly ? el("p", { class: "reason" }, p.anomaly.reason) : "",
+    others.length ? el("h4", { class: "cmp-head" }, `Stejný model v ${new Set(offers.map((o) => o.shop)).size > 1 ? "obchodech" : "dalších barvách"}`) : "",
+    others.length ? el("table", {},
+      el("tr", {}, el("th", {}, "Obchod"), el("th", {}, "Nabídka"), el("th", {}, "Cena"), el("th", {}, "Dnes")),
+      offers.map((o) => el("tr", { class: o.id === id ? "current" : "" },
+        el("td", {}, o.shop, o === offers[0] ? [" ", el("span", { class: "badge deal" }, "nejlevněji")] : null),
+        el("td", {}, o.id === id ? o.name : el("a", { href: "#", onclick: (e) => { e.preventDefault(); openProduct(o.id); } }, o.name)),
+        el("td", { class: "num" }, fmtCzk(o.price)),
+        el("td", { class: "num " + (o.change_pct < 0 ? "chg-down" : o.change_pct > 0 ? "chg-up" : "") }, o.change_pct ? fmtPct(o.change_pct) : "–")))) : "",
+    others.length ? el("p", { class: "muted small" }, "Párováno podle značky, modelu a kapacity z názvu. Barva se nerozlišuje, v obchodě se cena podle barvy může lišit.") : "");
+  if (!dlg.open) dlg.showModal();
+  // graf: nejlevnější cena v každém obchodě (max. 6 obchodů)
+  const byShop = new Map();
+  for (const o of offers) if (!byShop.has(o.shop)) byShop.set(o.shop, []);
+  for (const o of offers) byShop.get(o.shop).push(o.id);
+  if (byShop.size > 1) {
+    const shops = [...byShop].slice(0, 6);
+    const hist = await Promise.all(shops.map(([, ids]) => Promise.all(ids.slice(0, 8).map((i) => (i === id ? data : fetchHistory(i))))));
+    const series = shops.map(([shop], i) => {
+      const day = {};
+      for (const h of hist[i].filter(Boolean)) for (const [d, v] of h.history) day[d] = Math.min(day[d] ?? Infinity, v);
+      return [shop, day];
+    });
+    const labels = [...new Set(series.flatMap(([, d]) => Object.keys(d)))].sort();
+    drawChart(series.map(([shop, day], i) => ({
+      label: shop, data: labels.map((d) => day[d] ?? null), borderColor: shop === data.shop ? css("--accent") : SERIES[(i + 1) % SERIES.length],
+      backgroundColor: "transparent", borderWidth: shop === data.shop ? 2.5 : 1.5, pointRadius: labels.length > 40 ? 0 : 2, stepped: true })), labels);
+    return;
+  }
   drawChart([{ label: data.shop, data: data.history.map((h) => h[1]), borderColor: css("--accent"),
     backgroundColor: "transparent", borderWidth: 2, pointRadius: data.history.length > 40 ? 0 : 2, stepped: true }],
     data.history.map((h) => h[0]));
@@ -502,6 +621,11 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#f-kind").addEventListener("change", () => { $("#f-brand").value = ""; state.shown = 48; renderProducts(); });
   $("#f-brand").addEventListener("change", () => { state.shown = 48; renderProducts(); });
   $("#f-sort").addEventListener("change", renderProducts);
+  try { $("#f-merge").checked = localStorage.getItem("merge") !== "0"; } catch (_) { /* nevadí */ }
+  $("#f-merge").addEventListener("change", (e) => {
+    try { localStorage.setItem("merge", e.target.checked ? "1" : "0"); } catch (_) { /* nevadí */ }
+    state.shown = 48; renderProducts();
+  });
   $("#more").addEventListener("click", () => { state.shown += 48; renderProducts(); });
   $("#d-close").addEventListener("click", () => $("#detail").close());
   $("#detail").addEventListener("click", (e) => { if (e.target.id === "detail") e.target.close(); });
