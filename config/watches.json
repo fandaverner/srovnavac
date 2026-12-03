@@ -14,5 +14,45 @@
     "url": "https://www.alza.cz/mobily/18843445.htm",
     "pages": 3,
     "created": "2026-12-03"
+  },
+  {
+    "id": "w-mp-telefony",
+    "type": "category",
+    "name": "Nové telefony – Mobil Pohotovost",
+    "url": "https://www.mp.cz/telefony?quality=novy",
+    "pages": 1,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-mp-samsung",
+    "type": "category",
+    "name": "Samsung – Mobil Pohotovost",
+    "url": "https://www.mp.cz/telefony/samsung?quality=novy",
+    "pages": 1,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-mp-iphone",
+    "type": "category",
+    "name": "iPhone – Mobil Pohotovost",
+    "url": "https://www.mp.cz/telefony/iphone?quality=novy",
+    "pages": 1,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-mp-xiaomi",
+    "type": "category",
+    "name": "Xiaomi – Mobil Pohotovost",
+    "url": "https://www.mp.cz/telefony/xiaomi?quality=novy",
+    "pages": 1,
+    "created": "2026-12-03"
+  },
+  {
+    "id": "w-istyle-iphone",
+    "type": "category",
+    "name": "iPhone – iStyle",
+    "url": "https://istyle.cz/collections/iphone",
+    "pages": 1,
+    "created": "2026-12-03"
   }
 ]
