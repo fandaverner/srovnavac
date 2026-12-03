@@ -203,6 +203,7 @@ def build(root: Path, today: str, statuses: list[dict], repo: str | None) -> lis
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "date": today,
             "repo": repo,
+            "runner": os.environ.get("RUNNER_ENVIRONMENT"),
             "watches": watches,
             "status": statuses,
             "products": index,
@@ -262,6 +263,14 @@ def run(root: Path, today: str | None = None, fetcher: Fetcher | None = None) ->
     return build(root, today, statuses, os.environ.get("GITHUB_REPOSITORY"))
 
 
+def site_url() -> str | None:
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo or "/" not in repo:
+        return None
+    owner, name = repo.split("/", 1)
+    return f"https://{owner.lower()}.github.io/{name}/"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=".", type=Path)
@@ -283,7 +292,10 @@ def main(argv: list[str] | None = None) -> int:
         new_alerts = run(args.root)
     log.info("nových upozornění: %d", len(new_alerts))
     if args.notify_out and new_alerts:
-        args.notify_out.write_text(notification_markdown(new_alerts, args.site_url), encoding="utf-8")
+        args.notify_out.write_text(notification_markdown(new_alerts, args.site_url or site_url()), encoding="utf-8")
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                out.write("alerts=true\n")
     return 0
 
 

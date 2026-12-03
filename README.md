@@ -68,9 +68,10 @@ Sledování jde upravit i ručně v `config/watches.json`:
 ## Zprovoznění (jednou)
 
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-2. **Actions → Denní sběr cen → Run workflow** spustí první sběr hned
+2. Nastav sběr z vlastního počítače, viz [níže](#sběr-z-vlastního-počítače).
+3. **Actions → Denní sběr cen → Run workflow** spustí první sběr hned
    (jinak se spustí sám každé ráno v 5:17).
-3. Web poběží na `https://<uživatel>.github.io/srovnavac/`.
+4. Web poběží na `https://<uživatel>.github.io/srovnavac/`.
 
 ## Ohleduplnost k e-shopům
 
@@ -81,8 +82,50 @@ Sledování jde upravit i ručně v `config/watches.json`:
 * Ceny bere ze strukturovaných dat (schema.org JSON-LD), která obchody publikují právě
   pro vyhledávače a srovnávače. Pro Alzu a Datart jsou navíc záložní parsery výpisů.
 
-Pokud by obchod začal požadavky z GitHub Actions blokovat (uvidíte to v žlutém pruhu
-na webu), jde sběr pouštět i z vlastního počítače, viz níže.
+## Sběr z vlastního počítače
+
+Datart, Alza, Heureka, Allegro a další velké obchody **blokují servery GitHubu**
+(timeout nebo 403). Z běžné domácí sítě fungují. Proto může sběr běžet na tvém
+počítači přes **GitHub self-hosted runner**: malý program od GitHubu, který si
+úlohy vyzvedává sám, takže nic neotevíráš do internetu. Plánování, web
+i upozornění zůstávají na GitHubu.
+
+Když bude počítač v 5:17 vypnutý, úloha počká ve frontě a spustí se, jakmile
+ho zapneš (nejpozději do 24 hodin).
+
+### 1. Zabezpečení (nejdřív!)
+
+Repozitář je veřejný. Aby cizí člověk nemohl přes pull request spustit kód
+na tvém počítači:
+
+**Settings → Actions → General → Approval for running fork pull request workflows
+from contributors → „Require approval for all external contributors“** → Save.
+
+Sběr se na runneru spouští jen z větve `main` (plán, ruční spuštění nebo tvoje
+sledování), nikdy z cizího pull requestu.
+
+### 2. Instalace runneru (asi 5 minut)
+
+1. **Settings → Actions → Runners → New self-hosted runner**, vyber svůj systém.
+2. Spusť příkazy ze stránky (Download a Configure). Na všechny otázky stačí Enter.
+   * **Windows:** při otázce *„Would you like to run the runner as service?“* odpověz `Y`,
+     runner pak běží sám i po restartu.
+   * **macOS / Linux:** po konfiguraci spusť `./svc.sh install` a `./svc.sh start`.
+3. Runner se objeví v seznamu se stavem **Idle**.
+
+Python instalovat nemusíš, workflow si ho stáhne sám. Potřebuješ jen **Git**
+(na Windows [Git for Windows](https://git-scm.com/download/win), na macOS a Linuxu
+bývá předinstalovaný).
+
+### 3. Přepnout sběr na runner
+
+**Settings → Secrets and variables → Actions → Variables → New repository variable**
+
+* Name: `COLLECT_RUNNER`
+* Value: `self-hosted`
+
+Pak **Actions → Denní sběr cen → Run workflow**. Na webu by měl zmizet žlutý pruh
+s chybami. Návrat na servery GitHubu: proměnnou smaž.
 
 ## Lokální spuštění
 
