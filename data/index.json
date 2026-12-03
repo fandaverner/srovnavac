@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T11:28:16+00:00",
+  "generated_at": "2026-12-03T11:50:06+00:00",
   "date": "2026-12-03",
   "repo": "fandaverner/srovnavac",
   "runner": "github-hosted",
@@ -208,7 +208,7 @@
       "id": "w-softcom-telefony",
       "type": "category",
       "name": "Telefony – Softcom",
-      "url": "https://www.softcom.cz/telefony_c332",
+      "url": "https://www.softcom.cz/eshop/telefony_c332.html",
       "pages": 2,
       "created": "2026-12-03"
     },
@@ -216,7 +216,7 @@
       "id": "w-softcom-notebooky",
       "type": "category",
       "name": "Notebooky – Softcom",
-      "url": "https://www.softcom.cz/notebooky_c4533",
+      "url": "https://www.softcom.cz/eshop/notebooky_c4533.html",
       "pages": 2,
       "created": "2026-12-03"
     },
@@ -224,7 +224,7 @@
       "id": "w-softcom-tablety",
       "type": "category",
       "name": "Tablety a čtečky – Softcom",
-      "url": "https://www.softcom.cz/tablety-ctecky-knih_c8733",
+      "url": "https://www.softcom.cz/eshop/tablety-ctecky-knih_c8733.html",
       "pages": 2,
       "created": "2026-12-03"
     },
@@ -232,7 +232,7 @@
       "id": "w-softcom-hodinky",
       "type": "category",
       "name": "Chytré hodinky – Softcom",
-      "url": "https://www.softcom.cz/chytre-hodinky_c14783",
+      "url": "https://www.softcom.cz/eshop/chytre-hodinky_c14783.html",
       "pages": 2,
       "created": "2026-12-03"
     },
@@ -240,7 +240,7 @@
       "id": "w-softcom-konzole",
       "type": "category",
       "name": "Herní konzole – Softcom",
-      "url": "https://www.softcom.cz/herni-konzole_c1312",
+      "url": "https://www.softcom.cz/eshop/herni-konzole_c1312.html",
       "pages": 2,
       "created": "2026-12-03"
     },
@@ -323,7 +323,7 @@
       "date": "2026-12-03",
       "ok": false,
       "count": 0,
-      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.datart.cz', port=443): Max retries exceeded with url: /mobilni-telefony.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.datart.cz', port=443) at 0x7917842af980>, 'Connection to www.datart.cz timed out. (connect timeout=30.0)'))"
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='www.datart.cz', port=443): Max retries exceeded with url: /mobilni-telefony.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.datart.cz', port=443) at 0x7b7ad60c32f0>, 'Connection to www.datart.cz timed out. (connect timeout=30.0)'))"
     },
     {
       "watch": "w-alza-mobily",
@@ -496,71 +496,69 @@
     },
     {
       "watch": "w-softcom-telefony",
-      "url": "https://www.softcom.cz/telefony_c332",
+      "url": "https://www.softcom.cz/eshop/telefony_c332.html",
       "date": "2026-12-03",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.softcom.cz/telefony_c332"
+      "ok": true,
+      "count": 10
     },
     {
       "watch": "w-softcom-notebooky",
-      "url": "https://www.softcom.cz/notebooky_c4533",
+      "url": "https://www.softcom.cz/eshop/notebooky_c4533.html",
       "date": "2026-12-03",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.softcom.cz/notebooky_c4533"
+      "ok": true,
+      "count": 10
     },
     {
       "watch": "w-softcom-tablety",
-      "url": "https://www.softcom.cz/tablety-ctecky-knih_c8733",
+      "url": "https://www.softcom.cz/eshop/tablety-ctecky-knih_c8733.html",
       "date": "2026-12-03",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.softcom.cz/tablety-ctecky-knih_c8733"
+      "ok": true,
+      "count": 10
     },
     {
       "watch": "w-softcom-hodinky",
-      "url": "https://www.softcom.cz/chytre-hodinky_c14783",
+      "url": "https://www.softcom.cz/eshop/chytre-hodinky_c14783.html",
       "date": "2026-12-03",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.softcom.cz/chytre-hodinky_c14783"
+      "ok": true,
+      "count": 10
     },
     {
       "watch": "w-softcom-konzole",
-      "url": "https://www.softcom.cz/herni-konzole_c1312",
+      "url": "https://www.softcom.cz/eshop/herni-konzole_c1312.html",
       "date": "2026-12-03",
-      "ok": false,
-      "count": 0,
-      "error": "HTTPError: 404 Client Error: Not Found for url: https://www.softcom.cz/herni-konzole_c1312"
+      "ok": true,
+      "count": 10
     },
     {
       "watch": "w-k24-tablety",
       "url": "https://www.k24.cz/category/8923/Tablety.html",
       "date": "2026-12-03",
-      "ok": true,
-      "count": 20
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.k24.cz/category/8923/Tablety.html"
     },
     {
       "watch": "w-k24-monitory",
       "url": "https://www.k24.cz/category/1251/Monitory.html",
       "date": "2026-12-03",
-      "ok": true,
-      "count": 20
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.k24.cz/category/1251/Monitory.html"
     },
     {
       "watch": "w-k24-sluchatka",
       "url": "https://www.k24.cz/category/8077/Sluchatka.html",
       "date": "2026-12-03",
-      "ok": true,
-      "count": 20
+      "ok": false,
+      "count": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.k24.cz/category/8077/Sluchatka.html"
     },
     {
       "watch": "w-huramobil-telefony",
       "url": "https://www.huramobil.cz/mobilni-telefony/",
       "date": "2026-12-03",
       "ok": true,
-      "count": 11
+      "count": 10
     },
     {
       "watch": "w-imobily-telefony",
@@ -908,6 +906,27 @@
       "days": 1
     },
     {
+      "id": "0680d0b61445",
+      "name": "Samsung Galaxy Tab S10 Lite Wifi 6GB/128GB Gray Bundle (Stylus + Buds4 + pouzdro + adaptér)",
+      "url": "https://www.softcom.cz/eshop/samsung-galaxy-tab-s10-lite-wifi-6gb-128gb-gray-bundle-stylus-buds4-pouzdro-adapter-_d320590.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/samsung-galaxy-tab-s10-lite-wifi-6gb-128gb-gray-bundle-stylus-buds4-pouzdro-adapter-_ig320590.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-tablety"
+      ],
+      "price": 10889.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 10889.0,
+      "max_price": 10889.0,
+      "median30": 10889.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "069a87a110bb",
       "name": "ZTE Watch Live 2 černé",
       "url": "https://www.mp.cz/zte-watch-live-2-cerne-p-309911",
@@ -975,7 +994,7 @@
       "name": "NIKON Z8 tělo",
       "url": "https://www.fotoskoda.cz/nikon-z8-telo/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/199255/1761909472/nikon_z8.webp?s=7bf8b33bdea09cbb87f8295a593afd85",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/199255/1761909472/nikon_z8.webp?s=7bf8b33bdea09cbb87f8295a593afd85",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -988,6 +1007,27 @@
       "min_price": 94490.0,
       "max_price": 94490.0,
       "median30": 94490.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "08d16302d65f",
+      "name": "Samsung Galaxy S26 12GB/256GB Black",
+      "url": "https://www.softcom.cz/eshop/samsung-galaxy-s26-12gb-256gb-black_d312656.html",
+      "shop": "softcom.cz",
+      "image": "https://img0.softcom.cz/samsung-galaxy-s26-12gb-256gb-black_ig312656.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-telefony"
+      ],
+      "price": 19490.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 19490.0,
+      "max_price": 19490.0,
+      "median30": 19490.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -1140,6 +1180,48 @@
       "days": 1
     },
     {
+      "id": "0a7c279f3e4a",
+      "name": "Microsoft Xbox Game Pass ESSENTIAL - předplatné na 12 měsíců",
+      "url": "https://www.softcom.cz/eshop/microsoft-xbox-game-pass-essential-predplatne-na-12-mesicu_d285679.html",
+      "shop": "softcom.cz",
+      "image": "https://img3.softcom.cz/microsoft-xbox-game-pass-essential-predplatne-na-12-mesicu_ig285679.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-konzole"
+      ],
+      "price": 1604.5,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 1604.5,
+      "max_price": 1604.5,
+      "median30": 1604.5,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "0a8c1f7937d9",
+      "name": "Samsung Galaxy Tab A11+ 6GB/128GB, Gray",
+      "url": "https://www.softcom.cz/eshop/samsung-galaxy-tab-a11-6gb-128gb-gray_d308303.html",
+      "shop": "softcom.cz",
+      "image": "https://img3.softcom.cz/samsung-galaxy-tab-a11-6gb-128gb-gray_ig308303.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-tablety"
+      ],
+      "price": 6999.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 6999.0,
+      "max_price": 6999.0,
+      "median30": 6999.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "0a9f8b3b16fb",
       "name": "Sony PlayStation VR2",
       "url": "https://www.mp.cz/sony-playstation-vr2-bryle-pro-virtualni-realitu-p-262006",
@@ -1177,6 +1259,69 @@
       "min_price": 20189.0,
       "max_price": 20189.0,
       "median30": 20189.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "0b17e694c803",
+      "name": "Xiaomi Smart Band 11 Active Gray",
+      "url": "https://www.softcom.cz/eshop/xiaomi-smart-band-11-active-gray_d321314.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/xiaomi-smart-band-11-active-gray_ig321314.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-hodinky"
+      ],
+      "price": 654.6,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 654.6,
+      "max_price": 654.6,
+      "median30": 654.6,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "0b23fdab1ac3",
+      "name": "Xiaomi Smart Band 11 Active Black",
+      "url": "https://www.softcom.cz/eshop/xiaomi-smart-band-11-active-black_d321313.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/xiaomi-smart-band-11-active-black_ig321313.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-hodinky"
+      ],
+      "price": 566.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 566.0,
+      "max_price": 566.0,
+      "median30": 566.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "0b4f8578cdef",
+      "name": "Samsung Galaxy Tab S10 FE+ 256GB Wifi, Gray",
+      "url": "https://www.softcom.cz/eshop/samsung-galaxy-tab-s10-fe-256gb-wifi-gray_d301161.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/samsung-galaxy-tab-s10-fe-256gb-wifi-gray_ig301161.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-tablety"
+      ],
+      "price": 19990.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 19990.0,
+      "max_price": 19990.0,
+      "median30": 19990.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -1686,6 +1831,27 @@
       "days": 1
     },
     {
+      "id": "1319929c93ae",
+      "name": "Nioh 2 (PS4)",
+      "url": "https://www.softcom.cz/eshop/nioh-2-ps4-_d239368.html",
+      "shop": "softcom.cz",
+      "image": "https://img0.softcom.cz/nioh-2-ps4-_ig239368.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-konzole"
+      ],
+      "price": 330.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 330.0,
+      "max_price": 330.0,
+      "median30": 330.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "135c4cff88f4",
       "name": "Sluchátka Motorola Moto Buds Loop Green",
       "url": "https://www.mp.cz/sluchatka-motorola-moto-buds-loop-green-p-309908",
@@ -1965,7 +2131,7 @@
       "name": "CANON EOS R6 Mark III",
       "url": "https://www.fotoskoda.cz/canon-eos-r6-mark-iii/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/226110/1762422965/canon_r6iii_1.webp?s=fa73af56accf067c428ce65c537473cf",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/226110/1762422965/canon_r6iii_1.webp?s=fa73af56accf067c428ce65c537473cf",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -1999,6 +2165,27 @@
       "min_price": 32990.0,
       "max_price": 32990.0,
       "median30": 32990.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "1a5f658223f4",
+      "name": "Apple MacBook Air 13,6\" (2026) / M5 / 16GB / 512GB / hvězdně bílý",
+      "url": "https://www.softcom.cz/eshop/apple-macbook-air-13-6-2026-m5-16gb-512gb-hvezdne-bily_d313234.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/apple-macbook-air-13-6-2026-m5-16gb-512gb-hvezdne-bily_ig313234.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-notebooky"
+      ],
+      "price": 30770.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 30770.0,
+      "max_price": 30770.0,
+      "median30": 30770.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -2041,6 +2228,27 @@
       "min_price": 16489.0,
       "max_price": 16489.0,
       "median30": 16489.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "1b8c9acb0cfd",
+      "name": "iPega P5S006 Multifunkční Nabíjecí RGB Stojan s Chlazením pro PS5 Slim White",
+      "url": "https://www.softcom.cz/eshop/ipega-p5s006-multifunkcni-nabijeci-rgb-stojan-s-chlazenim-pro-ps5-slim-white_d301365.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/ipega-p5s006-multifunkcni-nabijeci-rgb-stojan-s-chlazenim-pro-ps5-slim-white_ig301365.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-konzole"
+      ],
+      "price": 559.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 559.0,
+      "max_price": 559.0,
+      "median30": 559.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -2467,6 +2675,27 @@
       "days": 1
     },
     {
+      "id": "21770315ccc9",
+      "name": "Xiaomi Smart Band 11 Active Pomelo Pink",
+      "url": "https://www.softcom.cz/eshop/xiaomi-smart-band-11-active-pomelo-pink_d321315.html",
+      "shop": "softcom.cz",
+      "image": "https://img3.softcom.cz/xiaomi-smart-band-11-active-pomelo-pink_ig321315.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-hodinky"
+      ],
+      "price": 648.6,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 648.6,
+      "max_price": 648.6,
+      "median30": 648.6,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "21b060e365c2",
       "name": "iPhone 17 Pro",
       "url": "https://istyle.cz/collections/iphone-17-pro",
@@ -2504,6 +2733,27 @@
       "min_price": 31999.0,
       "max_price": 31999.0,
       "median30": 31999.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "2277839b1df8",
+      "name": "Microsoft Xbox Game Pass Ultimate - předplatné na 1 měsíc",
+      "url": "https://www.softcom.cz/eshop/microsoft-xbox-game-pass-ultimate-predplatne-na-1-mesic_d310809.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/microsoft-xbox-game-pass-ultimate-predplatne-na-1-mesic_ig310809.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-konzole"
+      ],
+      "price": 469.5,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 469.5,
+      "max_price": 469.5,
+      "median30": 469.5,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -2577,7 +2827,7 @@
       "name": "CANON EOS RP tělo",
       "url": "https://www.fotoskoda.cz/canon-eos-rp-telo/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/176789/1615889842/canon-eos-rp-01.webp?s=998094f1a480f218e44712713d0d00a2",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/176789/1615889842/canon-eos-rp-01.webp?s=998094f1a480f218e44712713d0d00a2",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -2589,6 +2839,27 @@
       "min_price": 18990.0,
       "max_price": 18990.0,
       "median30": 18990.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "247bd3241fc2",
+      "name": "Apple iPhone 18 Pro 256GB černá",
+      "url": "https://www.softcom.cz/eshop/apple-iphone-18-pro-256gb-cerna_d320021.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/apple-iphone-18-pro-256gb-cerna_ig320021.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-telefony"
+      ],
+      "price": 34490.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 34490.0,
+      "max_price": 34490.0,
+      "median30": 34490.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -3245,11 +3516,32 @@
       "days": 1
     },
     {
+      "id": "308d0b654e76",
+      "name": "Grand Theft Auto VI (GTA 6) - PS5",
+      "url": "https://www.softcom.cz/eshop/grand-theft-auto-vi-gta-6-ps5-_d318122.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/grand-theft-auto-vi-gta-6-ps5-_ig318122.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-konzole"
+      ],
+      "price": 2222.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 2222.0,
+      "max_price": 2222.0,
+      "median30": 2222.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "30b27e704f81",
       "name": "SONY Alpha A7C II tělo stříbrné",
       "url": "https://www.fotoskoda.cz/sony-alpha-a7c-ii-telo-stribrny/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/202191/1693323811/1-ilce-7cm2-product-shot-front-view-silver-large_crop.webp?s=79e876d464b7c82be269074a9d0930f5",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/202191/1693323811/1-ilce-7cm2-product-shot-front-view-silver-large_crop.webp?s=79e876d464b7c82be269074a9d0930f5",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -3261,6 +3553,27 @@
       "min_price": 41980.0,
       "max_price": 41980.0,
       "median30": 41980.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "3116748939bd",
+      "name": "Apple iPhone 18 Pro Max 256GB burgundsky červená",
+      "url": "https://www.softcom.cz/eshop/apple-iphone-18-pro-max-256gb-burgundsky-cervena_d320088.html",
+      "shop": "softcom.cz",
+      "image": "https://img0.softcom.cz/apple-iphone-18-pro-max-256gb-burgundsky-cervena_ig320088.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-telefony"
+      ],
+      "price": 37990.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 37990.0,
+      "max_price": 37990.0,
+      "median30": 37990.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -3303,6 +3616,48 @@
       "min_price": 47989.0,
       "max_price": 47989.0,
       "median30": 47989.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "331fbb5df468",
+      "name": "Microsoft Xbox Game Pass ESSENTIAL - předplatné na 6 měsíců",
+      "url": "https://www.softcom.cz/eshop/microsoft-xbox-game-pass-essential-predplatne-na-6-mesicu_d285678.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/microsoft-xbox-game-pass-essential-predplatne-na-6-mesicu_ig285678.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-konzole"
+      ],
+      "price": 876.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 876.0,
+      "max_price": 876.0,
+      "median30": 876.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "33dda6e765fa",
+      "name": "ONYX BOOX NOTE AIR 6 C",
+      "url": "https://www.softcom.cz/eshop/onyx-boox-note-air-6-c_d320410.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/onyx-boox-note-air-6-c_ig320410.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-tablety"
+      ],
+      "price": 13576.8,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 13576.8,
+      "max_price": 13576.8,
+      "median30": 13576.8,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -3408,6 +3763,27 @@
       "min_price": 8264.0,
       "max_price": 8264.0,
       "median30": 8264.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "366062df422e",
+      "name": "Samsung Galaxy Tab S12+ WIFI, 12/256GB, Gray",
+      "url": "https://www.softcom.cz/eshop/samsung-galaxy-tab-s12-wifi-12-256gb-gray_d321085.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/samsung-galaxy-tab-s12-wifi-12-256gb-gray_ig321085.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-tablety"
+      ],
+      "price": 29990.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 29990.0,
+      "max_price": 29990.0,
+      "median30": 29990.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -3644,6 +4020,27 @@
       "days": 1
     },
     {
+      "id": "3b73b57b9402",
+      "name": "HP ProBook 4 G2i 16 / 16\" WUXGA / Core 5 320 / 16 / 512 / W11P / bez adaptéru / E0SY6ET",
+      "url": "https://www.softcom.cz/eshop/hp-probook-4-g2i-16-16-wuxga-core-5-320-16-512-w11p-bez-adapteru-e0sy6et_d318554.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/hp-probook-4-g2i-16-16-wuxga-core-5-320-16-512-w11p-bez-adapteru-e0sy6et_ig318554.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-notebooky"
+      ],
+      "price": 24655.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 24655.0,
+      "max_price": 24655.0,
+      "median30": 24655.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "3b943beb838e",
       "name": "Samsung Galaxy S26+ 12GB/512GB Black",
       "url": "https://www.mp.cz/samsung-galaxy-s26-12gb-512gb-black-p-290925",
@@ -3712,7 +4109,7 @@
       "name": "CANON EOS R8 + RF 24-50 mm",
       "url": "https://www.fotoskoda.cz/canon-eos-r8-rf-24-50-mm/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/196483/1714483441/canon_eos_r8.webp?s=fff8ca0fe3723fdd614a919d2b2fdd37",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/196483/1714483441/canon_eos_r8.webp?s=fff8ca0fe3723fdd614a919d2b2fdd37",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -3724,6 +4121,27 @@
       "min_price": 31740.0,
       "max_price": 31740.0,
       "median30": 31740.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "3c0dff72b8c2",
+      "name": "Xiaomi Watch S5/41/Sport Band/Black",
+      "url": "https://www.comfor.cz/xiaomi-watch-s5-41-sport-band-black",
+      "shop": "comfor.cz",
+      "image": "https://comfor.b-cdn.net/media/539982/file/atc/95xiw485/95XIW485_Q63-black-3-.webp?size=400",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-comfor-hodinky"
+      ],
+      "price": 4789.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 4789.0,
+      "max_price": 4789.0,
+      "median30": 4789.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -4632,6 +5050,27 @@
       "days": 1
     },
     {
+      "id": "4c2cb6634f1c",
+      "name": "Xiaomi Redmi Pad 2 Pro 6/128GB Graphite Gray",
+      "url": "https://www.softcom.cz/eshop/xiaomi-redmi-pad-2-pro-6-128gb-graphite-gray_d310578.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/xiaomi-redmi-pad-2-pro-6-128gb-graphite-gray_ig310578.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-tablety"
+      ],
+      "price": 6790.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 6790.0,
+      "max_price": 6790.0,
+      "median30": 6790.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "4c2cd2a06d59",
       "name": "HyperX Cloud III S/USB-C/BT/Bílá",
       "url": "https://www.comfor.cz/hyperx-cloud-iii-s-usb-c-bt-bila",
@@ -4711,6 +5150,27 @@
       "min_price": 8989.0,
       "max_price": 8989.0,
       "median30": 8989.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "4d70b5596d05",
+      "name": "Dell Pro 14 Essential PV14250 14\"FHD+ / Core 5 120U / 16 / 512 / W11P / bez adaptéru / 29GJC",
+      "url": "https://www.softcom.cz/eshop/dell-pro-14-essential-pv14250-14-fhd-core-5-120u-16-512-w11p-bez-adapteru-29gjc_d317248.html",
+      "shop": "softcom.cz",
+      "image": "https://img0.softcom.cz/dell-pro-14-essential-pv14250-14-fhd-core-5-120u-16-512-w11p-bez-adapteru-29gjc_ig317248.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-notebooky"
+      ],
+      "price": 22109.1,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 22109.1,
+      "max_price": 22109.1,
+      "median30": 22109.1,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -4817,6 +5277,27 @@
       "min_price": 26990.0,
       "max_price": 26990.0,
       "median30": 26990.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "4ec82c57fda6",
+      "name": "Apple Watch Ultra 4 49mm Přírodní titan s průsvitně šedým Oceánským řemínkem",
+      "url": "https://www.softcom.cz/eshop/apple-watch-ultra-4-49mm-prirodni-titan-s-prusvitne-sedym-oceanskym-reminkem_d320326.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/apple-watch-ultra-4-49mm-prirodni-titan-s-prusvitne-sedym-oceanskym-reminkem_ig320326.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-hodinky"
+      ],
+      "price": 21990.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 21990.0,
+      "max_price": 21990.0,
+      "median30": 21990.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -5582,6 +6063,27 @@
       "days": 1
     },
     {
+      "id": "5ca0b0c3cc19",
+      "name": "Dell Pro 15 Essential PV15250 15,6\" FHD / i7-1355U / 16 / 1TB / W11P / bez AC adaptéru / 02WP6",
+      "url": "https://www.softcom.cz/eshop/dell-pro-15-essential-pv15250-15-6-fhd-i7-1355u-16-1tb-w11p-bez-ac-adapteru-02wp6_d312324.html",
+      "shop": "softcom.cz",
+      "image": "https://img0.softcom.cz/dell-pro-15-essential-pv15250-15-6-fhd-i7-1355u-16-1tb-w11p-bez-ac-adapteru-02wp6_ig312324.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-notebooky"
+      ],
+      "price": 24301.6,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 24301.6,
+      "max_price": 24301.6,
+      "median30": 24301.6,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "5d16777e92e8",
       "name": "14palcový MacBook Pro s PROLED XDR displejem: Čip Apple M5 Pro s 15 jádrovým CPU a 16 jádrovým GPU, 1 TB SSD - vesmírně černý",
       "url": "https://istyle.cz/products/14palcovy-macbook-pro-s-proled-xdr-displejem-cip-apple-m5-pro-s-15-jadrovym-cpu-a-16-jadrovym-gpu-1-tb-ssd-vesmirne-cerny",
@@ -5815,11 +6317,32 @@
       "days": 1
     },
     {
+      "id": "61d9763f5246",
+      "name": "Samsung Galaxy A57 5G 8GB/256GB, Awesome Gray",
+      "url": "https://www.softcom.cz/eshop/samsung-galaxy-a57-5g-8gb-256gb-awesome-gray_d314489.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/samsung-galaxy-a57-5g-8gb-256gb-awesome-gray_ig314489.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-telefony"
+      ],
+      "price": 11990.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 11990.0,
+      "max_price": 11990.0,
+      "median30": 11990.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "61e99db3ce56",
       "name": "NIKON D850",
       "url": "https://www.fotoskoda.cz/nikon-d850/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/140778/1503553814/1503553814-d850-body.webp?s=fd487d5e075b8335a056a320fea2b780",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/140778/1503553814/1503553814-d850-body.webp?s=fd487d5e075b8335a056a320fea2b780",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -6283,7 +6806,7 @@
       "name": "CANON EOS R8",
       "url": "https://www.fotoskoda.cz/canon-eos-r8/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/196482/1772527069/canon_eos_r8_7.webp?s=81adb74cd7519763cf36524e6142ae04",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/196482/1772527069/canon_eos_r8_7.webp?s=81adb74cd7519763cf36524e6142ae04",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -6637,6 +7160,27 @@
       "days": 1
     },
     {
+      "id": "6f9ff464b6bc",
+      "name": "Apple iPhone 18 Pro 256GB burgundsky červená",
+      "url": "https://www.softcom.cz/eshop/apple-iphone-18-pro-256gb-burgundsky-cervena_d320020.html",
+      "shop": "softcom.cz",
+      "image": "https://img0.softcom.cz/apple-iphone-18-pro-256gb-burgundsky-cervena_ig320020.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-telefony"
+      ],
+      "price": 34988.9,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 34988.9,
+      "max_price": 34988.9,
+      "median30": 34988.9,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "6fb59cb8c132",
       "name": "HyperX Cloud Stinger 3 WRL Headset - for Xbox",
       "url": "https://www.comfor.cz/hyperx-cloud-stinger-3-wrl-headset-for-xbox",
@@ -6848,6 +7392,27 @@
       "days": 1
     },
     {
+      "id": "72da7ed9443e",
+      "name": "Apple iPad Pro 11\" M5 256 GB Cellular vesmírně černý (2025)",
+      "url": "https://www.softcom.cz/eshop/apple-ipad-pro-11-m5-256-gb-cellular-vesmirne-cerny-2025-_d309266.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/apple-ipad-pro-11-m5-256-gb-cellular-vesmirne-cerny-2025-_ig309266.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-tablety"
+      ],
+      "price": 37834.9,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 37834.9,
+      "max_price": 37834.9,
+      "median30": 37834.9,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "7349305e91c0",
       "name": "Xiaomi 18 Pro Max 12GB/256GB Velvet Red",
       "url": "https://www.mp.cz/xiaomi-18-pro-max-12gb-256gb-velvet-red-p-308306",
@@ -6978,7 +7543,7 @@
       "name": "NIKON Z5 + 24-70 mm",
       "url": "https://www.fotoskoda.cz/nikon-z5-24-70-mm/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/177237/1619776802/nikon-z5-24-70-mm-01.webp?s=4ef7e94bc1641249fb48b2c052dd8a1f",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/177237/1619776802/nikon-z5-24-70-mm-01.webp?s=4ef7e94bc1641249fb48b2c052dd8a1f",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -7335,7 +7900,7 @@
       "name": "NIKON Z5 II",
       "url": "https://www.fotoskoda.cz/nikon-z5ii/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/219428/1743671613/nikon_z5_ii_img1.webp?s=2f35fe42e760d92f6d9f265416eac4da",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/219428/1743671613/nikon_z5_ii_img1.webp?s=2f35fe42e760d92f6d9f265416eac4da",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -7431,6 +7996,27 @@
       "min_price": 49990.0,
       "max_price": 49990.0,
       "median30": 49990.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "7a9678f7152f",
+      "name": "Motorola Moto G77 8/256 GB, PANTONE Black Olive",
+      "url": "https://www.softcom.cz/eshop/motorola-moto-g77-8-256-gb-pantone-black-olive_d319125.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/motorola-moto-g77-8-256-gb-pantone-black-olive_ig319125.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-telefony"
+      ],
+      "price": 6490.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 6490.0,
+      "max_price": 6490.0,
+      "median30": 6490.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -7668,6 +8254,27 @@
       "days": 1
     },
     {
+      "id": "7e57b734fcaa",
+      "name": "Microsoft Xbox Game Pass PREMIUM - předplatné na 1 měsíce",
+      "url": "https://www.softcom.cz/eshop/microsoft-xbox-game-pass-premium-predplatne-na-1-mesice_d310813.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/microsoft-xbox-game-pass-premium-predplatne-na-1-mesice_ig310813.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-konzole"
+      ],
+      "price": 296.5,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 296.5,
+      "max_price": 296.5,
+      "median30": 296.5,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "7eb44154ddbc",
       "name": "Belkin Soundform Dot - wireless, ANC, modré",
       "url": "https://www.comfor.cz/belkin-soundform-dot-wireless-anc-modre",
@@ -7684,6 +8291,27 @@
       "min_price": 957.0,
       "max_price": 957.0,
       "median30": 957.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "7f0bd2f9b283",
+      "name": "Apple iPhone 18 Pro 256GB stříbrná",
+      "url": "https://www.softcom.cz/eshop/apple-iphone-18-pro-256gb-stribrna_d320022.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/apple-iphone-18-pro-256gb-stribrna_ig320022.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-telefony"
+      ],
+      "price": 34490.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 34490.0,
+      "max_price": 34490.0,
+      "median30": 34490.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -7831,6 +8459,27 @@
       "min_price": 22490.0,
       "max_price": 22490.0,
       "median30": 22490.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "83eced12c201",
+      "name": "HP ZBook X G2i 16 / 16\"WQUXGA / Ultra 9 386H / 32 / 1TB / NVD3000 / W11P / DT5N2ET",
+      "url": "https://www.softcom.cz/eshop/hp-zbook-x-g2i-16-16-wquxga-ultra-9-386h-32-1tb-nvd3000-w11p-dt5n2et_d318261.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/hp-zbook-x-g2i-16-16-wquxga-ultra-9-386h-32-1tb-nvd3000-w11p-dt5n2et_ig318261.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-notebooky"
+      ],
+      "price": 107548.4,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 107548.4,
+      "max_price": 107548.4,
+      "median30": 107548.4,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -8068,6 +8717,27 @@
       "days": 1
     },
     {
+      "id": "8a64660b0752",
+      "name": "Redmi Watch 5 Obsidian Black",
+      "url": "https://www.softcom.cz/eshop/redmi-watch-5-obsidian-black_d298070.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/redmi-watch-5-obsidian-black_ig298070.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-hodinky"
+      ],
+      "price": 2341.4,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 2341.4,
+      "max_price": 2341.4,
+      "median30": 2341.4,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "8a65b47dd745",
       "name": "Apple Watch Ultra 4 49mm, Přírodní titan, Pouštní Alpský tah L",
       "url": "https://www.mp.cz/apple-watch-ultra-4-49mm-prirodni-titan-poustni-alpsky-tah-l-p-302290",
@@ -8262,7 +8932,7 @@
       "name": "NIKON Z6 II + 24-70 mm",
       "url": "https://www.fotoskoda.cz/nikon-z6-ii-24-70-mm/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/174758/1602666989/nikon-z6-ii-24-70.webp?s=c70f04eb1f24c5352383a9fc9b91fc1d",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/174758/1602666989/nikon-z6-ii-24-70.webp?s=c70f04eb1f24c5352383a9fc9b91fc1d",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -9146,7 +9816,7 @@
       "name": "LEICA Q3",
       "url": "https://www.fotoskoda.cz/leica-q3/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/199649/1685010930/leica_q3_titulni-foto.webp?s=0c3b7386c03192a6a4d56046207ca2b7",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/199649/1685010930/leica_q3_titulni-foto.webp?s=0c3b7386c03192a6a4d56046207ca2b7",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -9389,6 +10059,27 @@
       "min_price": 10289.0,
       "max_price": 10289.0,
       "median30": 10289.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "a4faa22ce7d2",
+      "name": "HP 250R G10 15,6\"FHD / 5-120U / 16 / 512 / W11P / Turbo silver / AD1T0ET",
+      "url": "https://www.softcom.cz/eshop/hp-250r-g10-15-6-fhd-5-120u-16-512-w11p-turbo-silver-ad1t0et_d298374.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/hp-250r-g10-15-6-fhd-5-120u-16-512-w11p-turbo-silver-ad1t0et_ig298374.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-notebooky"
+      ],
+      "price": 17990.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 17990.0,
+      "max_price": 17990.0,
+      "median30": 17990.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -9712,6 +10403,27 @@
       "days": 1
     },
     {
+      "id": "aa82e55936d8",
+      "name": "iGET SMART RT2 Black-orange, odolný 4G LTE tablet",
+      "url": "https://www.comfor.cz/iget-smart-rt2-black-orange-odolny-4g-lte-tablet",
+      "shop": "comfor.cz",
+      "image": "https://comfor.b-cdn.net/media/519967/file/atc/53905649/53905649_RT2_main_a_s.webp?size=400",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-comfor-tablety"
+      ],
+      "price": 5331.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 5331.0,
+      "max_price": 5331.0,
+      "median30": 5331.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "aacb2741ea83",
       "name": "Samsung Galaxy S26 Ultra 12GB/512GB Black",
       "url": "https://www.mp.cz/samsung-galaxy-s26-ultra-12gb-512gb-black-p-290749",
@@ -9738,7 +10450,7 @@
       "name": "SONY Alpha A7R V",
       "url": "https://www.fotoskoda.cz/sony-alpha-a7r-v/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/192983/1666795559/sony_a7rv.webp?s=739c8f76c73dfe8a60273f7f8ca3dbee",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/192983/1666795559/sony_a7rv.webp?s=739c8f76c73dfe8a60273f7f8ca3dbee",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -9814,6 +10526,27 @@
       "min_price": 26990.0,
       "max_price": 26990.0,
       "median30": 26990.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "ac5b51d195d6",
+      "name": "ASUS TUF Gaming A16 (FA607NUQ-RL094W)",
+      "url": "https://www.softcom.cz/eshop/asus-tuf-gaming-a16-fa607nuq-rl094w-_d317629.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/asus-tuf-gaming-a16-fa607nuq-rl094w-_ig317629.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-notebooky"
+      ],
+      "price": 25420.9,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 25420.9,
+      "max_price": 25420.9,
+      "median30": 25420.9,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -9924,6 +10657,27 @@
       "days": 1
     },
     {
+      "id": "af841fb0056b",
+      "name": "Apple iPhone 17 256GB černý",
+      "url": "https://www.softcom.cz/eshop/apple-iphone-17-256gb-cerny_d307163.html",
+      "shop": "softcom.cz",
+      "image": "https://img3.softcom.cz/apple-iphone-17-256gb-cerny_ig307163.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-telefony"
+      ],
+      "price": 24590.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 24590.0,
+      "max_price": 24590.0,
+      "median30": 24590.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "afac0a40322d",
       "name": "Espresso kávovar na cesty H4C MAX Espresso kávovar na...",
       "url": "https://www.kavovary.cz/kavovary-na-cesty-auto-karavan-12v/1594-hibrew-h4c-max-modularni-espresso-platforma.html",
@@ -9962,6 +10716,27 @@
       "min_price": 4490.0,
       "max_price": 4490.0,
       "median30": 4490.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "b07c0fb93dbf",
+      "name": "Xiaomi Watch S4/41mm/Elegant Band/Mint Green",
+      "url": "https://www.softcom.cz/eshop/xiaomi-watch-s4-41mm-elegant-band-mint-green_d308202.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/xiaomi-watch-s4-41mm-elegant-band-mint-green_ig308202.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-hodinky"
+      ],
+      "price": 3190.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 3190.0,
+      "max_price": 3190.0,
+      "median30": 3190.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -10156,11 +10931,32 @@
       "days": 1
     },
     {
+      "id": "b3226dcc499e",
+      "name": "Dell Pro 14 PC14250 14\"WUXGA / Ultra 5 235U / 16 / 512 / W11P / silver / bez AC adaptéru / H37JX",
+      "url": "https://www.softcom.cz/eshop/dell-pro-14-pc14250-14-wuxga-ultra-5-235u-16-512-w11p-silver-bez-ac-adapteru-h37jx_d317166.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/dell-pro-14-pc14250-14-wuxga-ultra-5-235u-16-512-w11p-silver-bez-ac-adapteru-h37jx_ig317166.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-notebooky"
+      ],
+      "price": 37096.2,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 37096.2,
+      "max_price": 37096.2,
+      "median30": 37096.2,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "b34ce56773f4",
       "name": "NIKON Z6 II",
       "url": "https://www.fotoskoda.cz/nikon-z6-ii/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/174757/1751298803/nikon_z6_ii_img1_2048px.webp?s=0e83206776266e29e58819ebbc47fd13",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/174757/1751298803/nikon_z6_ii_img1_2048px.webp?s=0e83206776266e29e58819ebbc47fd13",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -10641,6 +11437,27 @@
       "days": 1
     },
     {
+      "id": "bcf588c16c92",
+      "name": "Microsoft Xbox Game Pass Ultimate - předplatné na 3 měsíce",
+      "url": "https://www.softcom.cz/eshop/microsoft-xbox-game-pass-ultimate-predplatne-na-3-mesice_d310810.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/microsoft-xbox-game-pass-ultimate-predplatne-na-3-mesice_ig310810.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-konzole"
+      ],
+      "price": 1404.8,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 1404.8,
+      "max_price": 1404.8,
+      "median30": 1404.8,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "bd4c96797182",
       "name": "Acer XV272UX1bmiiprx",
       "url": "https://www.k24.cz/product/995023/Acer_XV272UX1bmiiprx.html",
@@ -10909,6 +11726,27 @@
       "min_price": 3790.0,
       "max_price": 3790.0,
       "median30": 3790.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "c1308d4eb14f",
+      "name": "Apple Watch SE 3 (2026) 40mm Temně inkoustový hliník s námořnicky modrým sportovním řemínkem S/M",
+      "url": "https://www.softcom.cz/eshop/apple-watch-se-3-2026-40mm-temne-inkoustovy-hlinik-s-namornicky-modrym-sportovnim-reminkem-s-m_d321174.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/apple-watch-se-3-2026-40mm-temne-inkoustovy-hlinik-s-namornicky-modrym-sportovnim-reminkem-s-m_ig321174.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-hodinky"
+      ],
+      "price": 5976.2,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 5976.2,
+      "max_price": 5976.2,
+      "median30": 5976.2,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -11441,11 +12279,32 @@
       "days": 1
     },
     {
+      "id": "cecc3838fc00",
+      "name": "Meta Quest 3 512GB",
+      "url": "https://www.softcom.cz/eshop/meta-quest-3-512gb_d282654.html",
+      "shop": "softcom.cz",
+      "image": "https://img2.softcom.cz/meta-quest-3-512gb_ig282654.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-konzole"
+      ],
+      "price": 16405.2,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 16405.2,
+      "max_price": 16405.2,
+      "median30": 16405.2,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "cf4e216332a0",
       "name": "SONY Alpha A7 III",
       "url": "https://www.fotoskoda.cz/sony-alpha-a7-iii-telo/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/148339/1784544866/sony-a7-iii.webp?s=409b73d2037c7b01fcba927c3cd4769e",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/148339/1784544866/sony-a7-iii.webp?s=409b73d2037c7b01fcba927c3cd4769e",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -11871,7 +12730,7 @@
       "name": "CANON EOS RP + RF 24-105 mm f/4-7,1",
       "url": "https://www.fotoskoda.cz/canon-eos-rp-rf-24-105-mm-f-4-7-1/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/169740/1588089135/canon-eos-rp-rf-24-105-mm-f-4-7-1-01.webp?s=962e7180fdb7a6acd1c1aca61fcd7361",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/169740/1588089135/canon-eos-rp-rf-24-105-mm-f-4-7-1-01.webp?s=962e7180fdb7a6acd1c1aca61fcd7361",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -12035,6 +12894,27 @@
       "days": 1
     },
     {
+      "id": "da3d40d58789",
+      "name": "Lenovo ThinkPad T/T14 Gen 6/RAI5PRO-340/14\"/WUXGA/16GB/512GB/AMD int/W11P/Black",
+      "url": "https://www.softcom.cz/eshop/lenovo-thinkpad-t-t14-gen-6-rai5pro-340-14-wuxga-16gb-512gb-amd-int-w11p-black_d306191.html",
+      "shop": "softcom.cz",
+      "image": "https://img3.softcom.cz/lenovo-thinkpad-t-t14-gen-6-rai5pro-340-14-wuxga-16gb-512gb-amd-int-w11p-black_ig306191.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-notebooky"
+      ],
+      "price": 42760.2,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 42760.2,
+      "max_price": 42760.2,
+      "median30": 42760.2,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "da82dd238652",
       "name": "Nintendo Switch + Mario Kart 8 Deluxe",
       "url": "https://www.mp.cz/nintendo-switch-mario-kart-8-deluxe-p-306147",
@@ -12144,7 +13024,7 @@
       "name": "NIKON Z6 III",
       "url": "https://www.fotoskoda.cz/nikon-z6-iii/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/210745/1719476542/nikon-z6iii-1.webp?s=308c1518cfd2b725393defff4505229c",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/210745/1719476542/nikon-z6iii-1.webp?s=308c1518cfd2b725393defff4505229c",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -12156,6 +13036,27 @@
       "min_price": 49990.0,
       "max_price": 49990.0,
       "median30": 49990.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "dc6f4122c92e",
+      "name": "Apple Magic Keyboard (2025) iPad Air 11\" klávesnice CZ bílá",
+      "url": "https://www.softcom.cz/eshop/apple-magic-keyboard-2025-ipad-air-11-klavesnice-cz-bila_d302583.html",
+      "shop": "softcom.cz",
+      "image": "https://img3.softcom.cz/apple-magic-keyboard-2025-ipad-air-11-klavesnice-cz-bila_ig302583.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-tablety"
+      ],
+      "price": 7154.7,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 7154.7,
+      "max_price": 7154.7,
+      "median30": 7154.7,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -12602,6 +13503,27 @@
       "days": 1
     },
     {
+      "id": "e5328f8a247b",
+      "name": "Garmin Fenix 9 Pro inReach 51 mm AMOLED CarbonGrayDLC Black/PebbleGray",
+      "url": "https://www.softcom.cz/eshop/garmin-fenix-9-pro-inreach-51-mm-amoled-carbongraydlc-black-pebblegray_d320425.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/garmin-fenix-9-pro-inreach-51-mm-amoled-carbongraydlc-black-pebblegray_ig320425.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-hodinky"
+      ],
+      "price": 32990.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 32990.0,
+      "max_price": 32990.0,
+      "median30": 32990.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "e545f170f8d5",
       "name": "Apple iPhone 14 Pro Max 128GB Deep Purple",
       "url": "https://www.imobily.eu/apple-iphone-14-pro-max-128gb-deep-purple-49865.html",
@@ -12754,7 +13676,7 @@
       "name": "SONY Alpha A7 IV tělo",
       "url": "https://www.fotoskoda.cz/sony-alpha-a7-iv-telo/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/181501/1634826784/sony-a7-iv_new_ilce_oct21_lcd_side_front-large_qhd_cropped.webp?s=1086fe3b72e952b6dc40bdf6fd40921d",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/181501/1634826784/sony-a7-iv_new_ilce_oct21_lcd_side_front-large_qhd_cropped.webp?s=1086fe3b72e952b6dc40bdf6fd40921d",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -12851,6 +13773,27 @@
       "min_price": 9080.0,
       "max_price": 9080.0,
       "median30": 9080.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "ea93779ed814",
+      "name": "HP VICTUS 15-fa2002ncx 15,6\"FHD / i5-13450HX / 16 / 512 / NVD 3050 / W11H / Mica silver / bez adaptéru / D9MC1EA",
+      "url": "https://www.softcom.cz/eshop/hp-victus-15-fa2002ncx-15-6-fhd-i5-13450hx-16-512-nvd-3050-w11h-mica-silver-bez-adapteru-d9mc1ea_d315703.html",
+      "shop": "softcom.cz",
+      "image": "https://img3.softcom.cz/hp-victus-15-fa2002ncx-15-6-fhd-i5-13450hx-16-512-nvd-3050-w11h-mica-silver-bez-adapteru-d9mc1ea_ig315703.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-notebooky"
+      ],
+      "price": 18990.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 18990.0,
+      "max_price": 18990.0,
+      "median30": 18990.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -13003,6 +13946,27 @@
       "days": 1
     },
     {
+      "id": "edcb256291d1",
+      "name": "Xiaomi Watch 5/47/Sport Band/Black",
+      "url": "https://www.softcom.cz/eshop/xiaomi-watch-5-47-sport-band-black_d312971.html",
+      "shop": "softcom.cz",
+      "image": "https://img3.softcom.cz/xiaomi-watch-5-47-sport-band-black_ig312971.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-hodinky"
+      ],
+      "price": 5561.2,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 5561.2,
+      "max_price": 5561.2,
+      "median30": 5561.2,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "ee6b4d1ace93",
       "name": "MSI Pro/MP241 E14V/23,8\"/VA/FHD/144Hz/1ms/Černá/3R",
       "url": "https://www.comfor.cz/msi-pro-mp241-e14v-23-8--fhd-va-144hz-1ms",
@@ -13040,6 +14004,27 @@
       "min_price": 11889.0,
       "max_price": 11889.0,
       "median30": 11889.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "ef17d8ef92d0",
+      "name": "Samsung Galaxy A17 5G 4GB/128GB, Black",
+      "url": "https://www.softcom.cz/eshop/samsung-galaxy-a17-5g-4gb-128gb-black_d306072.html",
+      "shop": "softcom.cz",
+      "image": "https://img0.softcom.cz/samsung-galaxy-a17-5g-4gb-128gb-black_ig306072.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-telefony"
+      ],
+      "price": 5990.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 5990.0,
+      "max_price": 5990.0,
+      "median30": 5990.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -13154,7 +14139,7 @@
       "name": "SONY Alpha A7C II tělo černé",
       "url": "https://www.fotoskoda.cz/sony-alpha-a7c-ii-telo-cerny/",
       "shop": "fotoskoda.cz",
-      "image": "https://static10.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/202190/1693323761/1-ilce-7cm2-product-shot-front-view-black-large_crop.webp?s=11ab0d0f82f8df81d68538eebff3a4cb",
+      "image": "https://static3.fotoskoda.cz/data/cache/thumb_416-240-12-0/products/202190/1693323761/1-ilce-7cm2-product-shot-front-view-black-large_crop.webp?s=11ab0d0f82f8df81d68538eebff3a4cb",
       "last_seen": "2026-12-03",
       "stale": false,
       "watches": [
@@ -13230,6 +14215,27 @@
       "min_price": 9294.0,
       "max_price": 9294.0,
       "median30": 9294.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "f0edd8d6f4c6",
+      "name": "Xiaomi Redmi Pad 2 Pro 8/256GB Graphite Gray",
+      "url": "https://www.softcom.cz/eshop/xiaomi-redmi-pad-2-pro-8-256gb-graphite-gray_d310583.html",
+      "shop": "softcom.cz",
+      "image": "https://img3.softcom.cz/xiaomi-redmi-pad-2-pro-8-256gb-graphite-gray_ig310583.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-tablety"
+      ],
+      "price": 7990.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 7990.0,
+      "max_price": 7990.0,
+      "median30": 7990.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -13508,6 +14514,27 @@
       "days": 1
     },
     {
+      "id": "f58ec31675c9",
+      "name": "Sony PS5 DualSense Edge Wireless Controller",
+      "url": "https://www.softcom.cz/eshop/sony-ps5-dualsense-edge-wireless-controller_d272035.html",
+      "shop": "softcom.cz",
+      "image": "https://img3.softcom.cz/sony-ps5-dualsense-edge-wireless-controller_ig272035.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-konzole"
+      ],
+      "price": 4775.9,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 4775.9,
+      "max_price": 4775.9,
+      "median30": 4775.9,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
       "id": "f5a5a2e1dc20",
       "name": "Xiaomi Clip/BT/Sand Gold",
       "url": "https://www.comfor.cz/xiaomi-clip-bt-sand-gold",
@@ -13567,6 +14594,48 @@
       "min_price": 10990.0,
       "max_price": 10990.0,
       "median30": 10990.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "f6cc00b102dc",
+      "name": "Samsung Galaxy A57 5G 8GB/128GB, Awesome Gray",
+      "url": "https://www.softcom.cz/eshop/samsung-galaxy-a57-5g-8gb-128gb-awesome-gray_d314493.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/samsung-galaxy-a57-5g-8gb-128gb-awesome-gray_ig314493.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-telefony"
+      ],
+      "price": 9770.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 9770.0,
+      "max_price": 9770.0,
+      "median30": 9770.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "f75a6f97f8d5",
+      "name": "Samsung Galaxy Tab Active5 Pro 5G/SM-X356BZGAEEE/10,1\"/WUXGA/6GB/128GB/An15/Green",
+      "url": "https://www.softcom.cz/eshop/samsung-galaxy-tab-active5-pro-5g-sm-x356bzgaeee-10-1-wuxga-6gb-128gb-an15-green_d312301.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/samsung-galaxy-tab-active5-pro-5g-sm-x356bzgaeee-10-1-wuxga-6gb-128gb-an15-green_ig312301.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-tablety"
+      ],
+      "price": 16455.4,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 16455.4,
+      "max_price": 16455.4,
+      "median30": 16455.4,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
@@ -13672,6 +14741,27 @@
       "min_price": 10403.0,
       "max_price": 10403.0,
       "median30": 10403.0,
+      "vs_median30_pct": 0.0,
+      "is_all_time_low": false,
+      "days": 1
+    },
+    {
+      "id": "f8d568069002",
+      "name": "Xiaomi Redmi Watch 6 Active/44,5/Sport Band/Midnight Black",
+      "url": "https://www.softcom.cz/eshop/xiaomi-redmi-watch-6-active-44-5-sport-band-midnight-black_d321317.html",
+      "shop": "softcom.cz",
+      "image": "https://img1.softcom.cz/xiaomi-redmi-watch-6-active-44-5-sport-band-midnight-black_ig321317.jpg?attname=thumbnail&attpedid=52",
+      "last_seen": "2026-12-03",
+      "stale": false,
+      "watches": [
+        "w-softcom-hodinky"
+      ],
+      "price": 1135.0,
+      "prev_price": null,
+      "change_pct": 0.0,
+      "min_price": 1135.0,
+      "max_price": 1135.0,
+      "median30": 1135.0,
       "vs_median30_pct": 0.0,
       "is_all_time_low": false,
       "days": 1
