@@ -333,7 +333,8 @@ function fillSelect(sel, allLabel, entries) {
 
 /* ------------------------------------------------------------ stejný model v různých obchodech */
 
-/* 5G zůstává v klíči: „Redmi Note 17“ a „Redmi Note 17 5G“ jsou jiné telefony.
+/* 5G zůstává v klíči jen u Redmi a Poco, kde „Redmi Note 17“ a „Redmi Note 17 5G“ jsou jiné
+ * telefony. Jinde ho obchody píšou nahodile (Datart „Galaxy Z Fold8 Ultra 5G“, MP bez 5G).
  * Klíč modelu = značka + druh + slova názvu před první kapacitou („…S26 Ultra 12GB/256GB Black“
  * → „galaxy s26 ultra“). Kapacita (největší GB/TB) se porovnává zvlášť: když ji obchod
  * neuvádí (iStyle „iPhone 17 Pro“), sedí na všechny varianty. Barvy za kapacitou se ignorují. */
@@ -361,6 +362,7 @@ function modelInfo(p) {
     if (cut || COLORS.test(t)) { cut = true; continue; }
     if (BRANDS[t] && BRANDS[t] === brand && !/^(iphone|ipad|macbook|airpods|imac|galaxy|redmi|poco|pixel|playstation|xbox|thinkpad|ideapad|legion|rog|zenbook|vivobook|omen|ultragear|thinkvision|predator)$/.test(t)) continue;
     if (MODEL_DROP.has(t) || /^(19|20)\d\d$/.test(t)) continue;
+    if (t === "5g" && !head.some((h) => h === "redmi" || h === "poco")) continue;
     head.push(t);
   }
   const ok = brand !== OTHER && (head.length >= 2 || head.some((t) => /\d/.test(t))) && kindOf(p) !== ACCESSORY;
