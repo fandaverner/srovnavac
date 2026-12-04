@@ -287,3 +287,13 @@ def test_main_writes_notification_and_github_output(tmp_path, monkeypatch):
     text = (tmp_path / "alerts.md").read_text(encoding="utf-8")
     assert "Galaxy S25" in text and "https://fandaverner.github.io/srovnavac/" in text
     assert out.read_text() == "alerts=true\n"
+
+
+def test_retry_after():
+    from collector.fetch import retry_after
+
+    assert retry_after("90", 30) == 90
+    assert retry_after("5", 30) == 30
+    assert retry_after("9999", 30) == 120
+    assert retry_after(None, 30) == 30
+    assert retry_after("Wed, 21 Oct 2026 07:28:00 GMT", 60) == 60
