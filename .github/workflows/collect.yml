@@ -31,8 +31,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        if: runner.environment == 'github-hosted'
         with:
           python-version: "3.12"
+      # Na vlastním počítači: setup-python chce na Windows práva správce (zápis do registru),
+      # proto Python 3.12 obstará uv do profilu uživatele, bez práv správce.
+      - name: Python na vlastním počítači (Windows)
+        if: runner.environment != 'github-hosted' && runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $env:Path = "$env:USERPROFILE\.local\bin;$env:Path"
+          if (-not (Get-Command uv -ErrorAction SilentlyContinue)) { irm https://astral.sh/uv/install.ps1 | iex }
+          uv venv --python 3.12 --seed --allow-existing .venv
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Add-Content -Path $env:GITHUB_PATH -Value "$PWD\.venv\Scripts"
+      - name: Python na vlastním počítači (macOS, Linux)
+        if: runner.environment != 'github-hosted' && runner.os != 'Windows'
+        shell: bash
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+          uv venv --python 3.12 --seed --allow-existing .venv
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - run: python -m pip install -r requirements.txt
       - name: Prohlížeč pro obchody, které ceny doplňují JavaScriptem
         run: python -m playwright install ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' && '--with-deps' || '' }} chromium
