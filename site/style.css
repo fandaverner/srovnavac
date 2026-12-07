@@ -155,6 +155,10 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1
 .check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; white-space: nowrap; cursor: pointer; }
 .check input { width: auto; margin: 0; }
 .cmp { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.cmp.worse { color: var(--warn-text); }
+.badge.up { background: var(--surface-2); color: var(--muted); }
+.badge.warn { background: var(--warn-bg); color: var(--warn-text); }
+.banner b + ul + b { display: block; margin-top: 8px; }
 .cmp.best { color: var(--accent); font-weight: 600; }
 .cmp-head { margin: 14px 0 6px; font-size: 15px; }
 tr.current td { background: var(--accent-soft); }

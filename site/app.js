@@ -78,20 +78,24 @@ function render() {
 }
 
 function renderStatus() {
-  const failed = (state.index.status || []).filter((s) => !s.ok);
+  const all = state.index.status || [];
+  const failed = all.filter((s) => !s.ok);
+  const warned = all.filter((s) => s.ok && s.warning);
   const banner = $("#status-banner");
-  banner.hidden = !failed.length;
+  banner.hidden = !failed.length && !warned.length;
   banner.replaceChildren();
-  if (!failed.length) return;
+  if (banner.hidden) return;
   const names = Object.fromEntries((state.index.watches || []).map((w) => [w.id, w.name]));
-  banner.append(
-    el("b", {}, `Při posledním sběru se nepodařilo načíst ${failed.length} ${failed.length === 1 ? "zdroj" : "zdroje"}:`),
+  if (failed.length) banner.append(
+    el("b", {}, `Při posledním sběru se nepodařilo načíst ${failed.length} ${failed.length === 1 ? "zdroj" : failed.length < 5 ? "zdroje" : "zdrojů"}:`),
     el("ul", {}, failed.map((s) => el("li", {}, `${names[s.watch] || s.url}: ${s.error}`))),
     state.index.runner === "github-hosted"
       ? el("p", {}, "Velké obchody blokují servery GitHubu. Nastav sběr na vlastním počítači podle ",
           el("a", { href: `https://github.com/${repoSlug()}#sb%C4%9Br-z-vlastn%C3%ADho-po%C4%8D%C3%ADta%C4%8De`, target: "_blank", rel: "noopener" }, "návodu"), ".")
-      : ""
-  );
+      : "");
+  if (warned.length) banner.append(
+    el("b", {}, "Možná změna stránky obchodu:"),
+    el("ul", {}, warned.map((s) => el("li", {}, `${names[s.watch] || s.url}: ${s.warning}`))));
 }
 
 /* ------------------------------------------------------------ slevy */
@@ -106,7 +110,11 @@ function dealCard(a) {
       el("div", {},
         a.all_time_low ? el("span", { class: "badge deal" }, "Historické minimum") : null, " ",
         a.low_confidence ? el("span", { class: "badge plain" }, "Krátká historie") : null),
-      el("div", { class: "reason" }, a.reason)
+      el("div", { class: "reason" }, a.reason),
+      a.compare && a.compare.shops > 1
+        ? el("div", { class: "cmp" + (a.compare.is_best ? " best" : " worse") },
+            a.compare.is_best ? `Nejlevněji ze ${a.compare.shops} obchodů` : `Jinde levněji: ${fmtCzk(a.compare.best_price)} (${a.compare.best_shop})`)
+        : null
     )
   );
   return card;
@@ -248,73 +256,11 @@ function setupForm() {
 
 /* ------------------------------------------------------------ druh zboží a značka */
 
-/* Druh se pozná z názvu produktu (silné signály) a jinak ze sledování, ze kterého
- * produkt pochází. Pravidla běží na normalizovaném textu (malá písmena, bez diakritiky). */
-const KINDS = [
-  ["Příslušenství", /\b(kabel|nabijec\w*|kryt|pouzdr\w*|obal|mys|mouse|klavesnic\w*|keyboard|adapter|ochranne sklo|tvrzene sklo|powerbank\w*|drzak)\b/, null],
-  ["Kávovary", /\b(kavovar\w*|espress\w*)\b/, /kavovar|espress/],
-  ["Sluchátka a audio", /\b(sluchat\w*|airpods|buds|headset|reproduktor\w*|soundbar)\b/, /sluchat|airpods|audio/],
-  ["Chytré hodinky", /\b(watch\w*|hodinky|band)\b/, /hodinky|watch/],
-  ["Tablety", /\b(ipad|tab|galaxytab|pad|tablet\w*|ctecka|ctecky)\b/, /tablet|ipad/],
-  ["Notebooky a PC", /\b(macbook|notebook\w*|laptop|thinkpad|ideapad|vivobook|zenbook|omen|chromebook|imac)\b/, /notebook|macbook|pc\b/],
-  ["Monitory", /\b(monitor\w*|ultragear|thinkvision)\b/, /monitor/],
-  ["Televize", /\b(televiz\w*|tv)\b/, /televiz|\btv\b/],
-  ["Foto", /\b(fotoapar\w*|objektiv\w*|bezzrcad\w*)\b/, /foto/],
-  ["Konzole a hry", /\b(playstation|xbox|nintendo|ps5|konzol\w*|ovladac|controller|gamepad)\b/, /konzol|gaming|switch|herni/],
-  ["Telefony", /\b(iphone|smartphone|mobilni telefon|redmi note|galaxy [sazm]\d+\w*|pixel \d+\w*|5g)\b/, /telefon|mobil|iphone|samsung|xiaomi/],
-];
+/* Druh zboží, značku a model počítá sběr (collector/catalog.py) a ukládá je do indexu. */
 const OTHER = "Ostatní";
-const ACCESSORY = KINDS[0][0];
-
-const BRANDS = {
-  apple: "Apple", iphone: "Apple", ipad: "Apple", macbook: "Apple", airpods: "Apple", imac: "Apple",
-  samsung: "Samsung", galaxy: "Samsung", xiaomi: "Xiaomi", redmi: "Xiaomi", poco: "Xiaomi",
-  google: "Google", pixel: "Google", motorola: "Motorola", moto: "Motorola", honor: "Honor", huawei: "Huawei",
-  oneplus: "OnePlus", nothing: "Nothing", realme: "Realme", oppo: "Oppo", vivo: "Vivo", nokia: "Nokia",
-  tcl: "TCL", zte: "ZTE", doogee: "Doogee", blackview: "Blackview", ulefone: "Ulefone", cat: "CAT",
-  sony: "Sony", playstation: "Sony", microsoft: "Microsoft", xbox: "Microsoft", nintendo: "Nintendo",
-  lenovo: "Lenovo", thinkpad: "Lenovo", thinkvision: "Lenovo", ideapad: "Lenovo", legion: "Lenovo", thinktab: "Lenovo",
-  hp: "HP", omen: "HP", hyperx: "HP", dell: "Dell", alienware: "Dell", asus: "Asus", rog: "Asus", zenbook: "Asus", vivobook: "Asus",
-  acer: "Acer", predator: "Acer", msi: "MSI", gigabyte: "Gigabyte", lg: "LG", ultragear: "LG", philips: "Philips",
-  aoc: "AOC", iiyama: "iiyama", benq: "BenQ", hisense: "Hisense", panasonic: "Panasonic",
-  nikon: "Nikon", canon: "Canon", fujifilm: "Fujifilm", olympus: "Olympus", gopro: "GoPro", dji: "DJI",
-  jbl: "JBL", bose: "Bose", sennheiser: "Sennheiser", marshall: "Marshall", beats: "Beats", logitech: "Logitech",
-  razer: "Razer", redragon: "Redragon", steelseries: "SteelSeries", garmin: "Garmin", amazfit: "Amazfit", suunto: "Suunto",
-  delonghi: "De'Longhi", krups: "Krups", nivona: "Nivona", jura: "Jura", siemens: "Siemens", saeco: "Saeco",
-  melitta: "Melitta", sencor: "Sencor", gaggia: "Gaggia", sage: "Sage", lelit: "Lelit",
-  smeg: "Smeg", bosch: "Bosch", tefal: "Tefal", rowenta: "Rowenta", electrolux: "Electrolux", ecovacs: "Ecovacs",
-  anker: "Anker", soundcore: "Anker", belkin: "Belkin", niceboy: "Niceboy", iget: "iGET", carneo: "Carneo",
-  wacom: "Wacom", tonsil: "Tonsil", hibrew: "HiBREW", baseus: "Baseus", ugreen: "Ugreen", epico: "Epico",
-  panzerglass: "PanzerGlass", endorfy: "Endorfy", leica: "Leica", timemore: "Timemore", bialetti: "Bialetti",
-  roborock: "Roborock", dyson: "Dyson", tesla: "Tesla", eta: "ETA", lauben: "Lauben", gorenje: "Gorenje",
-};
-const SHOP_BRAND = { "istyle.cz": "Apple" };
-
-function kindOf(p) {
-  if (p.kind !== undefined) return p.kind;
-  const name = ` ${normalize(p.name)} `;
-  // příslušenství jen podle začátku názvu („Kabel Apple…“), ne „AirPods s nabíjecím pouzdrem“
-  const head = ` ${name.trim().split(" ").slice(0, 4).join(" ")} `;
-  let kind = KINDS.find(([k, byName]) => byName.test(k === ACCESSORY ? head : name))?.[0];
-  if (!kind) {
-    const watches = (state.index.watches || []).filter((w) => w.type !== "model" && p.watches.includes(w.id));
-    for (const w of watches) {
-      const text = normalize(`${w.name} ${w.url || ""}`);
-      kind = KINDS.find(([, , byWatch]) => byWatch && byWatch.test(text))?.[0];
-      if (kind) break;
-    }
-  }
-  return (p.kind = kind || OTHER);
-}
-
-function brandOf(p) {
-  if (p.brand !== undefined) return p.brand;
-  const words = normalize(p.name.replace(/'/g, "")).split(" ");
-  const hit = words.find((w) => BRANDS[w]);
-  if (hit) return (p.brand = BRANDS[hit]);
-  if (words[0] === "watch") return (p.brand = "Apple"); // „WATCH SE 3 44 …“ na Comforu
-  return (p.brand = SHOP_BRAND[p.shop] || OTHER);
-}
+const ACCESSORY = "Příslušenství";
+const kindOf = (p) => p.kind || OTHER;
+const brandOf = (p) => p.brand || OTHER;
 
 function countBy(items, fn) {
   const m = new Map();
@@ -333,41 +279,14 @@ function fillSelect(sel, allLabel, entries) {
 
 /* ------------------------------------------------------------ stejný model v různých obchodech */
 
-/* 5G zůstává v klíči jen u Redmi a Poco, kde „Redmi Note 17“ a „Redmi Note 17 5G“ jsou jiné
- * telefony. Jinde ho obchody píšou nahodile (Datart „Galaxy Z Fold8 Ultra 5G“, MP bez 5G).
- * Klíč modelu = značka + druh + slova názvu před první kapacitou („…S26 Ultra 12GB/256GB Black“
- * → „galaxy s26 ultra“). Kapacita (největší GB/TB) se porovnává zvlášť: když ji obchod
- * neuvádí (iStyle „iPhone 17 Pro“), sedí na všechny varianty. Barvy za kapacitou se ignorují. */
-const MODEL_DROP = new Set([
-  "4g", "lte", "nfc", "dual", "sim", "ds", "mobilni", "telefon", "chytry", "chytre", "smartphone",
-  "sluchatka", "bezdratova", "reproduktor", "kavovar", "poloautomaticky", "automaticky", "konzole", "herni",
-  "notebook", "tablet", "hodinky", "fotoaparat", "monitor", "televize", "novy", "nova", "nove",
-]);
-const COLORS = /^(cern\w*|bil\w*|modr\w*|sed\w*|stribrn\w*|zlat\w*|zelen\w*|fialov\w*|ruzov\w*|cerven\w*|oranzov\w*|zlut\w*|black|white|blue|gr[ae]y|silver|gold|green|purple|violet|pink|red|orange|yellow|graphite|midnight|starlight|titan\w*|cobalt|lavender|mint|navy|cream|beige)$/;
-
-function modelInfo(p) {
-  if (p.model !== undefined) return p.model;
-  const brand = brandOf(p);
-  const text = p.name.replace(/\+/g, " plus ").replace(/'/g, "");
-  const toks = normalize(text).split(" ").filter(Boolean);
-  let storage = null, head = [], cut = false;
-  for (const t of toks) {
-    const m = t.match(/^(\d+(?:\.\d+)?)(gb|tb)$/);
-    if (m) {
-      const gb = +m[1] * (m[2] === "tb" ? 1024 : 1);
-      if (gb >= 32 && (storage == null || gb > storage)) storage = gb; // menší čísla jsou RAM
-      cut = true;
-      continue;
-    }
-    if (cut || COLORS.test(t)) { cut = true; continue; }
-    if (BRANDS[t] && BRANDS[t] === brand && !/^(iphone|ipad|macbook|airpods|imac|galaxy|redmi|poco|pixel|playstation|xbox|thinkpad|ideapad|legion|rog|zenbook|vivobook|omen|ultragear|thinkvision|predator)$/.test(t)) continue;
-    if (MODEL_DROP.has(t) || /^(19|20)\d\d$/.test(t)) continue;
-    if (t === "5g" && !head.some((h) => h === "redmi" || h === "poco")) continue;
-    head.push(t);
-  }
-  const ok = brand !== OTHER && (head.length >= 2 || head.some((t) => /\d/.test(t))) && kindOf(p) !== ACCESSORY;
-  return (p.model = ok ? { key: `${brand}|${kindOf(p)}|${head.join(" ")}`, storage } : null);
-}
+/* Klíč modelu (značka | druh | model | varianta) a kapacitu počítá sběr, viz collector/catalog.py. */
+const modelInfo = (p) => p.model || null;
+const compatible = (a, b) => {
+  const ma = modelInfo(a), mb = modelInfo(b);
+  if (!ma || !mb) return false;
+  if (ma.gtin && mb.gtin) return ma.gtin === mb.gtin;
+  return ma.key === mb.key && (ma.storage == null || mb.storage == null || ma.storage === mb.storage);
+};
 
 let modelGroups = null;
 function sameModel(p) {
@@ -377,13 +296,13 @@ function sameModel(p) {
     modelGroups = new Map();
     for (const x of state.index.products) {
       const mi = modelInfo(x);
-      if (!mi || x.stale) continue;
+      if (!mi || x.stale || x.status === "missing") continue;
       if (!modelGroups.has(mi.key)) modelGroups.set(mi.key, []);
       modelGroups.get(mi.key).push(x);
     }
   }
   const all = modelGroups.get(m.key) || [p];
-  const res = all.filter((x) => x === p || m.storage == null || modelInfo(x).storage == null || modelInfo(x).storage === m.storage);
+  const res = all.filter((x) => x === p || (compatible(p, x) && x.status !== "sold_out"));
   if (!res.includes(p)) res.push(p);
   // stejná nabídka ve dvou sledovaných kategoriích obchodu se ukáže jen jednou
   const seen = new Set();
@@ -423,11 +342,23 @@ function renderKindChips() {
         k || "Vše", el("span", { class: "count" }, n))));
 }
 
+const STATUS_CLASS = { price_down: "deal", price_up: "up", sold_out: "warn", missing: "warn", fetch_failed: "warn", new: "plain" };
+function statusText(p) {
+  const t = (state.index.status_text || {})[p.status] || p.status;
+  if (p.status === "missing" || p.status === "fetch_failed") return `${t}, cena z ${fmtDate(p.last_seen)}`;
+  return t;
+}
+function statusBadge(p) {
+  if (!p.status || p.status === "ok") return null;
+  if (p.status === "price_down" && p.is_all_time_low) return null; // „Nejnižší cena“ řekne víc
+  return el("div", {}, el("span", { class: `badge ${STATUS_CLASS[p.status] || "plain"}` }, statusText(p)));
+}
+
 function compareLine(p) {
   const { offers, shops, cheapest } = offersSummary(p);
   if (shops < 2) return offers.length > 1 ? el("div", { class: "cmp" }, `${offers.length} varianty/barvy, od ${fmtCzk(cheapest.price)}`) : null;
   return el("div", { class: "cmp" + (cheapest.price >= p.price ? " best" : "") },
-    cheapest.price >= p.price ? `Nejlevněji z ${shops} obchodů` : `V ${shops} obchodech, od ${fmtCzk(cheapest.price)} (${cheapest.shop})`);
+    cheapest.price >= p.price ? `Nejlevněji ze ${shops} obchodů` : `V ${shops} obchodech, od ${fmtCzk(cheapest.price)} (${cheapest.shop})`);
 }
 
 function productCard(p) {
@@ -440,8 +371,9 @@ function productCard(p) {
       el("div", { class: "price" }, fmtCzk(p.price),
         chg ? el("span", { class: "small " + (chg < 0 ? "chg-down" : "chg-up") }, "  ", fmtPct(chg)) : null),
       el("div", { class: "reason" },
-        p.days > 1 ? `Běžně ${fmtCzk(p.median30)} · min ${fmtCzk(p.min_price)}` : "První měření"),
+        p.days > 1 ? `Běžně ${fmtCzk(p.median30)} · min ${fmtCzk(p.min_price)} od ${fmtDate(p.since)}` : "První měření"),
       compareLine(p),
+      statusBadge(p),
       p.is_all_time_low ? el("div", {}, el("span", { class: "badge deal" }, "Nejnižší cena")) : null)
   );
 }
@@ -459,7 +391,16 @@ function renderProducts() {
   fillSelect(brandSel, "Všechny značky", countBy(ofKind, brandOf));
   const brand = brandSel.value;
   renderKindChips();
-  let items = ofKind.filter((p) => !brand || brandOf(p) === brand);
+  const ofBrand = ofKind.filter((p) => !brand || brandOf(p) === brand);
+  const statusSel = $("#f-status");
+  const names = state.index.status_text || {};
+  const curStatus = statusSel.value;
+  const statuses = countBy(ofBrand, (p) => p.status || "ok");
+  statusSel.replaceChildren(el("option", { value: "" }, "Všechny stavy"),
+    ...statuses.map(([v, n]) => el("option", { value: v }, `${names[v] || v} (${n})`)));
+  statusSel.value = statuses.some(([v]) => v === curStatus) ? curStatus : "";
+  const st = statusSel.value;
+  let items = ofBrand.filter((p) => !st || (p.status || "ok") === st);
   if ($("#f-merge").checked) {
     // ze stejného modelu (a kapacity) ukázat jen nejlevnější nabídku
     const seen = new Set();
@@ -533,7 +474,9 @@ async function openProduct(id) {
     img(data.image, data.name),
     stat("Cena teď", fmtCzk(data.history.at(-1)[1])),
     p ? stat("Běžná cena (30 dní)", fmtCzk(p.median30)) : null,
-    stat("Minimum", fmtCzk(Math.min(...data.history.map((h) => h[1])))),
+    p ? stat("Minimum 90 dní", fmtCzk(p.min90)) : null,
+    stat(`Minimum od ${fmtDate(data.history[0][0])}`, fmtCzk(Math.min(...data.history.map((h) => h[1])))),
+    p && p.status && p.status !== "ok" ? stat("Stav", statusText(p)) : null,
     stat("Maximum", fmtCzk(Math.max(...data.history.map((h) => h[1])))),
     el("a", { class: "btn primary", href: data.url, target: "_blank", rel: "noopener" }, `Do obchodu (${data.shop})`)
   );
@@ -622,6 +565,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#f-watch").addEventListener("change", () => { state.shown = 48; renderProducts(); });
   $("#f-kind").addEventListener("change", () => { $("#f-brand").value = ""; state.shown = 48; renderProducts(); });
   $("#f-brand").addEventListener("change", () => { state.shown = 48; renderProducts(); });
+  $("#f-status").addEventListener("change", () => { state.shown = 48; renderProducts(); });
   $("#f-sort").addEventListener("change", renderProducts);
   try { $("#f-merge").checked = localStorage.getItem("merge") !== "0"; } catch (_) { /* nevadí */ }
   $("#f-merge").addEventListener("change", (e) => {
