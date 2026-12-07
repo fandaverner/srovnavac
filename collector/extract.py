@@ -26,6 +26,8 @@ class Offer:
     currency: str = "CZK"
     image: str | None = None
     shop: str = ""
+    gtin: str | None = None
+    available: bool | None = None  # None = obchod dostupnost neuvádí
 
 
 # ---------------------------------------------------------------- pomocníci
@@ -84,6 +86,36 @@ def _first_image(value: object) -> str | None:
         return _first_image(value[0])
     if isinstance(value, dict):
         return value.get("url") or value.get("contentUrl")
+    return None
+
+
+_SOLD_OUT = ("outofstock", "soldout", "discontinued")
+_IN_STOCK = ("instock", "instoreonly", "onlineonly", "limitedavailability", "preorder", "presale", "backorder")
+
+
+def _availability(offers: object) -> bool | None:
+    """schema.org availability → True / False / None (neuvedeno)."""
+    if isinstance(offers, list):
+        values = [_availability(o) for o in offers]
+        if True in values:
+            return True
+        return False if False in values else None
+    if isinstance(offers, dict):
+        value = str(offers.get("availability") or "").lower().rsplit("/", 1)[-1]
+        if any(v in value for v in _SOLD_OUT):
+            return False
+        if any(v in value for v in _IN_STOCK):
+            return True
+    return None
+
+
+def _gtin(node: dict) -> str | None:
+    offers = node.get("offers") if isinstance(node.get("offers"), dict) else {}
+    for source in (node, offers):
+        for key in ("gtin13", "gtin", "gtin14", "gtin12", "gtin8", "ean"):
+            value = re.sub(r"\D", "", str(source.get(key) or ""))
+            if len(value) in (8, 12, 13, 14) and set(value) != {"0"}:
+                return value.zfill(13) if len(value) == 12 else value
     return None
 
 
@@ -157,6 +189,8 @@ def _offer_from_product(node: dict, base_url: str) -> Offer | None:
         currency=currency,
         image=urljoin(base_url, image) if image else None,
         shop=shop_of(base_url),
+        gtin=_gtin(node),
+        available=_availability(node.get("offers")),
     )
 
 

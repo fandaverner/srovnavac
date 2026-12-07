@@ -15,6 +15,13 @@ from .robots import RobotsRules
 log = logging.getLogger(__name__)
 
 
+def retry_after(value: str | None, default: float) -> float:
+    try:
+        return min(max(float(value), default), 120.0)
+    except (TypeError, ValueError):
+        return default
+
+
 class BlockedByRobots(Exception):
     """Adresu zakazuje robots.txt daného e-shopu – nestahujeme ji."""
 
@@ -83,7 +90,8 @@ class Fetcher:
             try:
                 resp = self.session.get(url, timeout=self.timeout)
                 if resp.status_code in (429, 503) and attempt < self.retries:
-                    time.sleep(10 * (attempt + 1))
+                    # obchod chce zpomalit: počkat, kolik říká Retry-After (max. 2 min)
+                    time.sleep(retry_after(resp.headers.get("Retry-After"), 30 * (attempt + 1)))
                     continue
                 resp.raise_for_status()
                 resp.encoding = resp.encoding or resp.apparent_encoding

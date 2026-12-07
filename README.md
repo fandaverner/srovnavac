@@ -45,6 +45,27 @@ U každého sledování lze práh přepsat (`min_drop_pct`). Dokud má produkt m
 5 dní historie, porovnává se jen s předchozím měřením a výsledek je označen
 „krátká historie“.
 
+**Delší historie.** Ceny se ukládají bez omezení (`data/products/*.json`), 30 dní je jen
+okno pro „běžnou cenu“. U každé slevy se navíc uvádí, jestli je cena nejnižší za 90 dní
+nebo za celou dobu sledování, a když produkt za poslední rok stál už méně, upozornění to
+řekne („pozor, 12. 3. stál jen 15 990 Kč“), protože pak jde spíš o návrat k běžné akční ceně.
+
+**Cena napříč obchody.** Sleva v jednom obchodě nemusí být výhodná, když je jinde levněji.
+Hlídač páruje stejné modely z různých obchodů (`collector/catalog.py`): značka, druh zboží,
+model, kapacita a varianta (Wi-Fi / Cellular, velikost hodinek), přednostně podle EAN, pokud
+ho obchod publikuje. Barva se nerozlišuje, příslušenství a neznámé značky se nepárují.
+U každé slevy je pak „Nejlevněji ze 3 obchodů“, nebo „Pozor: v datart.cz je stejný model
+ještě levněji“.
+
+**Stav každého produktu** po sběru: nový, beze změny, zlevnil, zdražil, vyprodáno (když obchod
+dostupnost uvádí ve strukturovaných datech), *v posledním sběru nenalezen* (kategorie prošla,
+ale produkt v ní chyběl) a *stahování selhalo* (kategorie se nenačetla, cena je z posledního
+úspěšného sběru). Vyprodané produkty slevu nehlásí.
+
+**Změna stránky obchodu.** Hlídač si pamatuje, kolik produktů každá kategorie vracela
+(`data/counts.json`). Když jich najednou najde méně než polovinu obvyklého počtu, nebo se
+načte méně stránek, než je nastaveno, ukáže na webu upozornění „Možná změna stránky obchodu“.
+
 ## Přidání sledování
 
 Na webu v záložce **Sledování** vyplňte formulář. Otevře se GitHub s předvyplněným
@@ -177,6 +198,7 @@ scripts/          zpracování issue s požadavkem na sledování
 config/           sledování a nastavení
 data/index.json   aktuální přehled pro web
 data/alerts.json  historie upozornění
+data/counts.json  počty produktů v kategoriích (hlídání změn stránek)
 data/products/    historie cen jednotlivých produktů
 site/             statický web (HTML + JS, Chart.js)
 .github/workflows denní sběr, nasazení webu, zpracování sledování, testy
