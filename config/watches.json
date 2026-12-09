@@ -48,14 +48,6 @@
     "created": "2026-12-03"
   },
   {
-    "id": "w-istyle-iphone",
-    "type": "category",
-    "name": "iPhone – iStyle",
-    "url": "https://istyle.cz/collections/iphone",
-    "pages": 1,
-    "created": "2026-12-03"
-  },
-  {
     "id": "w-mp-notebooky",
     "type": "category",
     "name": "Notebooky a PC – Mobil Pohotovost",
@@ -100,38 +92,6 @@
     "type": "category",
     "name": "Televize Xiaomi – Mobil Pohotovost",
     "url": "https://www.mp.cz/xiaomi-televize?quality=novy",
-    "pages": 2,
-    "created": "2026-12-03"
-  },
-  {
-    "id": "w-istyle-mba",
-    "type": "category",
-    "name": "MacBook Air – iStyle",
-    "url": "https://istyle.cz/collections/macbook-air",
-    "pages": 2,
-    "created": "2026-12-03"
-  },
-  {
-    "id": "w-istyle-mbp",
-    "type": "category",
-    "name": "MacBook Pro – iStyle",
-    "url": "https://istyle.cz/collections/macbook-pro",
-    "pages": 2,
-    "created": "2026-12-03"
-  },
-  {
-    "id": "w-istyle-ipad-air",
-    "type": "category",
-    "name": "iPad Air – iStyle",
-    "url": "https://istyle.cz/collections/ipad-air",
-    "pages": 2,
-    "created": "2026-12-03"
-  },
-  {
-    "id": "w-istyle-airpods",
-    "type": "category",
-    "name": "AirPods – iStyle",
-    "url": "https://istyle.cz/collections/airpods",
     "pages": 2,
     "created": "2026-12-03"
   },
@@ -299,7 +259,7 @@
     "id": "w-kavovary",
     "type": "category",
     "name": "Kávovary a espressa – Kávovary.cz",
-    "url": "https://www.kavovary.cz/59-kavovary-a-espressa",
+    "url": "https://kavovary.cz/kategorie/kavovary-a-espressa",
     "pages": 2,
     "created": "2026-12-03"
   },

@@ -277,11 +277,38 @@ def _datart_listing(soup: BeautifulSoup, base_url: str) -> list[Offer]:
     return offers
 
 
+def _kavovary_listing(soup: BeautifulSoup, base_url: str) -> list[Offer]:
+    """Kávovary.cz (nový web od 12/2026): karty .kv-product, cena s DPH v .kv-price__main.
+    JSON-LD ItemList tam ceny nemá."""
+    offers = []
+    for card in soup.select(".kv-product"):
+        link = card.select_one("a.kv-product__link[href]") or card.select_one('a[href*="/produkt/"]')
+        name_el = card.select_one(".kv-product__name")
+        price_el = card.select_one(".kv-price__main")
+        price = parse_price(_clean(price_el.get_text())) if price_el else None
+        if not link or not name_el or not price:
+            continue
+        img = card.select_one("img.kv-product__img") or card.select_one("img")
+        available = True if card.select_one(".kv-avail--in") else None  # vyprodání neznáme jistě
+        offers.append(
+            Offer(
+                name=_clean(name_el.get_text()),
+                url=canonical_url(urljoin(base_url, link["href"])),
+                price=price,
+                image=_img_src(img, base_url),
+                shop=shop_of(base_url),
+                available=available,
+            )
+        )
+    return offers
+
+
 SHOP_LISTING_PARSERS = {
     "alza.cz": _alza_listing,
     "alza.sk": _alza_listing,
     "datart.cz": _datart_listing,
     "datart.sk": _datart_listing,
+    "kavovary.cz": _kavovary_listing,
 }
 
 
