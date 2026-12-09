@@ -292,8 +292,60 @@ def test_main_writes_notification_and_github_output(tmp_path, monkeypatch):
 def test_retry_after():
     from collector.fetch import retry_after
 
-    assert retry_after("90", 30) == 90
+    assert retry_after("45", 30) == 45
     assert retry_after("5", 30) == 30
-    assert retry_after("9999", 30) == 120
+    assert retry_after("9999", 30) == 60
     assert retry_after(None, 30) == 30
     assert retry_after("Wed, 21 Oct 2026 07:28:00 GMT", 60) == 60
+
+
+class _Resp:
+    def __init__(self, status, headers=None):
+        self.status_code, self.headers, self.text = status, headers or {}, "<html></html>"
+        self.encoding = "utf-8"
+        self.apparent_encoding = "utf-8"
+
+    def raise_for_status(self):
+        import requests
+
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"{self.status_code}", response=self)
+
+
+class _Session:
+    def __init__(self, status):
+        self.status, self.calls, self.headers = status, [], {}
+
+    def get(self, url, timeout):
+        self.calls.append(url)
+        return _Resp(404 if url.endswith("/robots.txt") else self.status)
+
+
+def test_fetcher_gives_up_on_blocked_shop(monkeypatch):
+    import pytest
+    from collector import fetch
+
+    monkeypatch.setattr(fetch.time, "sleep", lambda s: None)
+    session = _Session(403)
+    f = fetch.Fetcher("test", delay_seconds=0, session=session)
+    with pytest.raises(Exception):
+        f.get("https://shop.example/a")
+    assert session.calls.count("https://shop.example/a") == 1  # 403 se neopakuje
+    with pytest.raises(fetch.HostUnavailable):
+        f.get("https://shop.example/b")
+    assert "https://shop.example/b" not in session.calls
+
+
+def test_fetcher_gives_up_after_repeated_429(monkeypatch):
+    import pytest
+    from collector import fetch
+
+    waits = []
+    monkeypatch.setattr(fetch.time, "sleep", waits.append)
+    session = _Session(429)
+    f = fetch.Fetcher("test", delay_seconds=0, session=session)
+    with pytest.raises(Exception):
+        f.get("https://shop.example/a")
+    assert max(waits) <= fetch.MAX_RETRY_WAIT
+    with pytest.raises(fetch.HostUnavailable):
+        f.get("https://shop.example/b")

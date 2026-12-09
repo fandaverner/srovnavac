@@ -23,7 +23,7 @@ jobs:
     # Na runneru se spouští jen z větve main, nikdy z cizího pull requestu.
     if: github.ref == 'refs/heads/main'
     runs-on: ${{ vars.COLLECT_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 30
+    timeout-minutes: 40 # sběr sám končí po 25 min (time_budget_minutes), pak ještě uloží data
     env:
       PYTHONUTF8: "1" # české texty i v konzoli Windows
     outputs:

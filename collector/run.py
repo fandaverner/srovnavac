@@ -12,6 +12,7 @@ import json
 import logging
 import os
 import sys
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -404,10 +405,19 @@ def run(root: Path, today: str | None = None, fetcher: Fetcher | None = None, re
     statuses = []
     counts_path = root / "data" / "counts.json"
     counts: dict[str, list] = read_json(counts_path, {})
+    budget = float(settings.get("time_budget_minutes", 25)) * 60
+    started = time.monotonic()
     for watch in watches:
         if watch["type"] not in ("category", "product"):
             continue
         status = {"watch": watch["id"], "url": watch["url"], "date": today}
+        if time.monotonic() - started > budget:
+            # radši uložit, co už máme, než aby GitHub úlohu po limitu zrušil i s daty
+            status.update(ok=False, count=0, error="Nestihlo se v časovém limitu sběru.")
+            log.warning("%s: vynecháno, vypršel časový limit sběru", watch["url"])
+            statuses.append(status)
+            continue
+        log.info("%s: stahuji", watch["url"])
         try:
             info: dict = {}
             if watch["type"] == "category":
