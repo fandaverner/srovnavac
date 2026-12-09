@@ -1,0 +1,41 @@
+name: probe kavovary
+on:
+  push:
+    branches: [claude/project-thread-sqhtqy]
+    paths: [.github/workflows/probe-kavovary.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - name: probe
+        run: |
+          python - <<'PY'
+          import json, requests, logging
+          logging.basicConfig(level=logging.INFO)
+          from collector.extract import extract_listing
+          from collector import render
+          s = json.load(open("config/settings.json"))
+          url = "https://www.kavovary.cz/59-kavovary-a-espressa"
+          r = requests.get(url, headers={"User-Agent": s["user_agent"], "Accept-Language": "cs-CZ"}, timeout=30)
+          print("status", r.status_code, "final", r.url, "len", len(r.text))
+          open("static.html", "w").write(r.text)
+          print("static offers", len(extract_listing(r.text, url)))
+          rd = render.Renderer(s["user_agent"])
+          page = rd._open(url)
+          open("rendered.html", "w").write(page.content())
+          page.screenshot(path="shot.png", full_page=False)
+          page.close()
+          print("rendered offers", len(rd.listing(url)))
+          rd.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe
+          path: |
+            *.html
+            shot.png
