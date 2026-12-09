@@ -110,7 +110,7 @@ Ověřeno 3. 12. 2026 přímo na GitHub Actions:
 | Obchod | Ze serverů GitHubu | Poznámka |
 | --- | --- | --- |
 | Mobil Pohotovost (mp.cz) | ✅ | ceny doplňuje JavaScript, vykresluje se v prohlížeči; `?quality=novy` = jen nové kusy |
-| iStyle (istyle.cz) | ✅ | jen Apple, cena „od“ za základní variantu |
+| iStyle (istyle.cz) | ❌ | od 4. 12. 2026 trvale vrací 429 (příliš mnoho požadavků), vyřazeno |
 | Comfor (comfor.cz) | ✅ | telefony, tablety, hodinky, notebooky, sluchátka, monitory |
 | Xzone (xzone.cz) | ✅ | konzole a hry (výpis PS5 konzolí zatím ceny nenačte) |
 | Softcom (softcom.cz) | ✅ | telefony, notebooky, tablety, hodinky, konzole |

@@ -349,3 +349,20 @@ def test_fetcher_gives_up_after_repeated_429(monkeypatch):
     assert max(waits) <= fetch.MAX_RETRY_WAIT
     with pytest.raises(fetch.HostUnavailable):
         f.get("https://shop.example/b")
+
+
+def test_kavovary_listing_new_site():
+    from collector.extract import extract_listing, next_page_url
+
+    url = "https://kavovary.cz/kategorie/kavovary-a-espressa"
+    html = fixture("kavovary_listing.html")
+    offers = {o.name: o for o in extract_listing(html, url)}
+    assert set(offers) == {"NIVONA NIVO 7105", "Asobu Pour Over PO300 nerez 1l"}
+    nivo = offers["NIVONA NIVO 7105"]
+    assert nivo.price == 24990  # cena s DPH, ne „bez DPH“
+    assert nivo.url == "https://kavovary.cz/produkt/nivona-nivo-7105"
+    assert nivo.image == "https://kavovary.cz/uploads/products/4/img_9157a85dfeda.webp"
+    assert nivo.available is True
+    assert offers["Asobu Pour Over PO300 nerez 1l"].price == 1349
+    assert offers["Asobu Pour Over PO300 nerez 1l"].available is None
+    assert next_page_url(html, url) == url + "?page=2"
