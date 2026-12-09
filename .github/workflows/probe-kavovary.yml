@@ -24,10 +24,22 @@ jobs:
           print("status", r.status_code, "final", r.url, "len", len(r.text))
           open("static.html", "w").write(r.text)
           print("static offers", len(extract_listing(r.text, url)))
+          import re
+          from bs4 import BeautifulSoup
+          soup = BeautifulSoup(r.text, "html.parser")
+          print("TITLE", soup.title and soup.title.string)
+          for sc in soup.find_all("script", type="application/ld+json"):
+              print("LDJSON", sc.string[:600] if sc.string else None)
+          print("itemprop price", len(soup.select('[itemprop="price"]')), "itemprop Product", len(soup.select('[itemtype*="Product"]')))
+          for m in list(re.finditer(r"\d[\d\s\xa0]{2,}\s?Kč", r.text))[:5]:
+              print("PRICECTX", repr(r.text[max(0,m.start()-700):m.end()+100]))
+          from collections import Counter
+          c = Counter(cls for el in soup.find_all(class_=True) for cls in el["class"])
+          print("CLASSES", [k for k,v in c.most_common(80) if 15 <= v <= 60])
           rd = render.Renderer(s["user_agent"])
           page = rd._open(url)
           open("rendered.html", "w").write(page.content())
-          page.screenshot(path="shot.png", full_page=False)
+          print("RENDERED Kč count", page.content().count("Kč"), "body text sample", page.inner_text("body")[:1500].replace("\n"," | "))
           page.close()
           print("rendered offers", len(rd.listing(url)))
           rd.close()
