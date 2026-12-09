@@ -2,7 +2,7 @@ name: probe kavovary
 on:
   push:
     branches: [claude/project-thread-sqhtqy]
-    paths: [.github/workflows/probe-kavovary.yml]
+    paths: [.github/workflows/probe-kavovary.yml, collector/extract.py]
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -10,44 +10,25 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - run: pip install -r requirements.txt
       - name: probe
         run: |
           python - <<'PY'
-          import json, requests, logging
+          import json, logging
           logging.basicConfig(level=logging.INFO)
-          from collector.extract import extract_listing
-          from collector import render
-          s = json.load(open("config/settings.json"))
-          url = "https://www.kavovary.cz/59-kavovary-a-espressa"
-          r = requests.get(url, headers={"User-Agent": s["user_agent"], "Accept-Language": "cs-CZ"}, timeout=30)
-          print("status", r.status_code, "final", r.url, "len", len(r.text))
-          open("static.html", "w").write(r.text)
-          print("static offers", len(extract_listing(r.text, url)))
-          import re
           from bs4 import BeautifulSoup
-          soup = BeautifulSoup(r.text, "html.parser")
-          print("TITLE", soup.title and soup.title.string)
-          for sc in soup.find_all("script", type="application/ld+json"):
-              print("LDJSON", sc.string[:600] if sc.string else None)
-          print("itemprop price", len(soup.select('[itemprop="price"]')), "itemprop Product", len(soup.select('[itemtype*="Product"]')))
-          for m in list(re.finditer(r"\d[\d\s\xa0]{2,}\s?Kč", r.text))[:5]:
-              print("PRICECTX", repr(r.text[max(0,m.start()-700):m.end()+100]))
-          from collections import Counter
-          c = Counter(cls for el in soup.find_all(class_=True) for cls in el["class"])
-          print("CLASSES", [k for k,v in c.most_common(80) if 15 <= v <= 60])
-          rd = render.Renderer(s["user_agent"])
-          page = rd._open(url)
-          open("rendered.html", "w").write(page.content())
-          print("RENDERED Kč count", page.content().count("Kč"), "body text sample", page.inner_text("body")[:1500].replace("\n"," | "))
-          page.close()
-          print("rendered offers", len(rd.listing(url)))
-          rd.close()
+          from collector.fetch import Fetcher
+          from collector.run import collect_category
+          s = json.load(open("config/settings.json"))
+          f = Fetcher(s["user_agent"], delay_seconds=4)
+          url = "https://kavovary.cz/kategorie/kavovary-a-espressa"
+          html = f.get(url)
+          soup = BeautifulSoup(html, "html.parser")
+          print("CARD", str(soup.select(".kv-cell")[0])[:4000] if soup.select(".kv-cell") else str(soup.select_one(".kv-product"))[:4000])
+          print("NEXT", soup.find("link", rel="next"), soup.find("a", rel="next"))
+          info = {}
+          offers = collect_category(f, {"url": url, "pages": 2}, None, info)
+          print("RESULT", len(offers), info)
+          for o in offers[:5] + offers[-3:]:
+              print("OFFER", o)
           PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: probe
-          path: |
-            *.html
-            shot.png
